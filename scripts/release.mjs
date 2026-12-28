@@ -11,7 +11,7 @@ import { promisify } from 'node:util'
 
 const run = promisify(execFile)
 const root = fileURLToPath(new URL('..', import.meta.url))
-export const { rma: tag, sdk } = JSON.parse(readFileSync(join(root, 'release.json'), 'utf8'))
+export const { rma: tag, sdk, client } = JSON.parse(readFileSync(join(root, 'release.json'), 'utf8'))
 const tools = join(root, '.tools', tag)
 
 async function get(url) {
@@ -31,6 +31,21 @@ export async function source(path, repository = 'RMA') {
   }
   return file
 }
+
+// The types of @morewebs/rma-sdk, as npm serves the version in release.json.
+let types
+export const clientTypes = () => types ??= (async () => {
+  const folder = join(root, '.tools', `client-${client}`)
+  if (!existsSync(folder)) {
+    const part = `${folder}.part`
+    rmSync(part, { recursive: true, force: true })
+    mkdirSync(part, { recursive: true })
+    writeFileSync(join(part, 'client.tgz'), await get(`https://registry.npmjs.org/@morewebs/rma-sdk/-/rma-sdk-${client}.tgz`))
+    await run('tar', ['-xzf', 'client.tgz', '--strip-components=1'], { cwd: part })
+    renameSync(part, folder)
+  }
+  return readFileSync(join(folder, 'index.d.ts'), 'utf8').replaceAll('\r\n', '\n')
+})()
 
 // How the release spells each kind of computer.
 const [system, exe] = { linux: ['linux-x86_64', ''], darwin: ['macos-universal', ''], win32: ['windows-x64', '.exe'] }[process.platform]

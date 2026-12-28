@@ -7,7 +7,7 @@ description: Every function of @morewebs/rma-sdk, the JavaScript and TypeScript 
 
 `@morewebs/rma-sdk` controls RMA from JavaScript or TypeScript: start a chat, follow its answer as it is written, answer what the agent asks. It has no dependencies, and carries its own types.
 
-This page describes version 0.2.0. It needs Node.js 18 or later, and RMA open on the same computer.
+This page describes version 0.2.1. It needs Node.js 18 or later, and RMA open on the same computer.
 
 To write a plugin, you don't need this package. See [Build your first plugin](/start/first-plugin).
 
@@ -57,10 +57,8 @@ If the agent needs permission, this program waits until someone answers in RMA. 
 | --- | --- |
 | `baseUrl` | `RMA_API_URL` from the environment, then the `mcp-port` file in the data folder |
 | `token` | `RMA_TOKEN` from the environment, then the `token` file in the data folder |
-| `dataDir` | `OPENREMOTE_DATA_DIR` from the environment, then `~/.openremote` |
+| `dataDir` | `RMA_DATA_DIR` or `OPENREMOTE_DATA_DIR` from the environment, then `~/.openremote` |
 | `env` | `process.env` |
-
-Version 0.2.0 doesn't read `RMA_DATA_DIR`. Pass `dataDir` instead.
 
 ### RmaError
 
@@ -76,33 +74,18 @@ A call that RMA refuses throws an `RmaError`:
 
 `OpenRemoteClient` and `OpenRemoteError` are other names for `RmaClient` and `RmaError`.
 
-## Calls that need more in version 0.2.0
+## Request IDs {#calls-that-need-more-in-version-0-2-0}
 
-RMA wants an ID with every change, so that a repeated request runs once. Version 0.2.0 leaves it out in some calls.
-
-**Add `request_id` yourself** to the object you pass to `plugins.stage`, `plugins.installStaged`, `marketplaces.add`, `mcpServers.add`, `automations.create`, `projects.create`, `modelEndpoints.create`, `modelEndpoints.setDefault` and `machines.create`:
+RMA wants an ID with most changes, so that a repeated request runs once. The client makes the ID itself. To choose it, for example to try again after a lost connection, pass `{ requestId }` where the table shows `options`:
 
 ```js
-import { randomUUID } from 'node:crypto'
 import { RmaClient } from '@morewebs/rma-sdk'
 
 const client = await RmaClient.connect()
-await client.projects.create({ request_id: randomUUID(), folders: ['/home/ana/bookshop'] })
+await client.projects.create({ folders: ['/home/ana/bookshop'] }, { requestId: 'add-bookshop-1' })
 ```
 
-**These calls always fail** in version 0.2.0, and are marked "Fails" below. Use [`client.request`](#other-calls) with the matching [HTTP address](/reference/http-api) instead:
-
-```js
-import { randomUUID } from 'node:crypto'
-import { RmaClient } from '@morewebs/rma-sdk'
-
-const client = await RmaClient.connect()
-await client.request('POST', '/marketplaces/acme-tools/refresh', {
-  body: { request_id: randomUUID() },
-})
-```
-
-Every other call makes the ID itself. To choose it, pass `{ requestId }` as the last argument where the table shows `options`.
+In version 0.2.0, many of these calls failed without an ID, or always. If you have it, run `npm install @morewebs/rma-sdk@latest`.
 
 ## chats
 
@@ -164,7 +147,7 @@ The stream stays open when a turn ends. Leave the loop with `break`, or pass a `
 | --- | --- |
 | `capabilities()` | Reads the version and the Apps RMA found, with sign-in state, as `harnesses` |
 | `harnesses.models(id)` | Lists an App's models |
-| `harnesses.refreshCatalog(id)` | Reads the models of a plugin's App again. Fails: use `POST /harnesses/{id}/catalog/refresh` |
+| `harnesses.refreshCatalog(id, options?)` | Reads the models of a plugin's App again |
 | `acp.list()` | Lists the ACP agents you added |
 | `acp.save(harnesses)` | Replaces that list |
 
@@ -173,9 +156,9 @@ The stream stays open when a turn ends. Leave the loop with `break`, or pass a `
 | Call | What it does |
 | --- | --- |
 | `plugins.list()` | Answers `{ builtin, installed, found, global_pending }`, not a list |
-| `plugins.stage({ request_id, source })` | Reads a plugin for review. The answer has `result.stage_id` and what the plugin asks for |
-| `plugins.installStaged(stageId, { request_id, scope?, project? })` | Installs what was read. **This approves everything the plugin asks for.** `scope` is `machine` (default), `global`, `project_local` or `project` |
-| `plugins.cancelStaged(stageId)` | Discards what was read. Fails: use `POST /plugins/stage/{id}/cancel` |
+| `plugins.stage(source, options?)` | Reads a plugin for review. The answer has `result.stage_id` and what the plugin asks for |
+| `plugins.installStaged(stageId, { scope?, project?, requestId? })` | Installs what was read. **This approves everything the plugin asks for.** `scope` is `machine` (default), `global`, `project_local` or `project` |
+| `plugins.cancelStaged(stageId, options?)` | Discards what was read |
 | `plugins.setEnabled(id, enabled, options?)` | Turns a plugin on or off |
 | `plugins.remove(id, options?)` | Removes it |
 | `plugins.getSettings(id)` | Reads its settings. For a secret, only whether it is set |
@@ -191,46 +174,47 @@ The stream stays open when a turn ends. Leave the loop with `break`, or pass a `
 | --- | --- |
 | `marketplaces.list()` | Lists marketplaces |
 | `marketplaces.catalog()` | Lists the plugins of all of them |
-| `marketplaces.add({ request_id, source })` | Adds one. `source` is `owner/repo` or an address |
-| `marketplaces.refresh(name)` | Reads one again. Fails: use `POST /marketplaces/{name}/refresh` |
-| `marketplaces.setEnabled(name, enabled)` | Turns one on or off. Fails: use `POST /marketplaces/{name}/enabled` |
-| `marketplaces.remove(name)` | Removes one. Fails: use `POST /marketplaces/{name}/remove` |
+| `marketplaces.add({ source }, options?)` | Adds one. `source` is `owner/repo` or an address |
+| `marketplaces.refresh(name, options?)` | Reads one again |
+| `marketplaces.setEnabled(name, enabled, options?)` | Turns one on or off |
+| `marketplaces.remove(name, options?)` | Removes one |
 
 ## mcpServers
 
 | Call | What it does |
 | --- | --- |
 | `mcpServers.list()` | Lists the MCP servers your agents get |
-| `mcpServers.add({ request_id, machine, name, detail, command, needs_key })` | Adds one |
-| `mcpServers.remove(id)` | Removes one. Fails: use `DELETE /mcp-servers/{id}` |
-| `mcpServers.setEnabled(id, enabled)` | Turns one on or off. Fails: use `POST /mcp-servers/{id}/enabled` |
-| `mcpServers.setKey(id, key, value)` | Fails. RMA doesn't store keys for MCP servers |
+| `mcpServers.add({ machine, name, detail, command, needs_key }, options?)` | Adds one |
+| `mcpServers.remove(id, options?)` | Removes one |
+| `mcpServers.setEnabled(id, enabled, options?)` | Turns one on or off |
+| `mcpServers.acknowledgeKey(id, options?)` | Says that the server's key is in place, where the server itself reads it. RMA doesn't store keys for MCP servers |
+| `mcpServers.setKey(id, key, value, options?)` | The old name of `acknowledgeKey`. The key you pass isn't sent |
 
 ## automations
 
 | Call | What it does |
 | --- | --- |
 | `automations.list()` | Lists automations |
-| `automations.create(rule)` | Makes one, or changes the one whose `id` you give. The fields are under [Automations](/reference/http-api#automations) |
+| `automations.create(rule, options?)` | Makes one, or changes the one whose `id` you give. The fields are under [Automations](/reference/http-api#automations) |
 | `automations.setEnabled(id, enabled, options?)` | Pauses or resumes one |
 | `automations.run(id, options?)` | Runs one now |
 | `automations.triggerWebhook(hookId, key, payload?)` | Starts one that waits for a webhook, with its key |
-| `automations.remove(id)` | Removes one. Fails: use `DELETE /automations/{id}` |
+| `automations.remove(id, options?)` | Removes one |
 
 ## projects
 
 | Call | What it does |
 | --- | --- |
 | `projects.list()` | Lists projects |
-| `projects.create({ request_id, folders })` | Adds one |
-| `projects.remove(id)` | Removes one from RMA's list. Fails: use `DELETE /projects/{id}` |
+| `projects.create({ folders }, options?)` | Adds one |
+| `projects.remove(id, options?)` | Removes one from RMA's list |
 
 ## skills
 
 | Call | What it does |
 | --- | --- |
 | `skills.list()` | Answers `{ project, skills }` |
-| `skills.toggle(name, enabled)` | Turns a skill on or off. Fails: use `POST /skills/toggle`, with the skill's `id` |
+| `skills.toggle(id, enabled, { project? })` | Turns a skill on or off. `id` is the skill's `id` from `skills.list` |
 
 ## modelEndpoints
 
@@ -239,10 +223,10 @@ These are model servers of your own.
 | Call | What it does |
 | --- | --- |
 | `modelEndpoints.list()` | Lists them |
-| `modelEndpoints.create(endpoint)` | Adds one. The fields are under [Model servers](/reference/http-api#model-servers) |
-| `modelEndpoints.setDefault({ request_id, harness, id })` | Chooses the one an App uses |
+| `modelEndpoints.create(endpoint, options?)` | Adds one. The fields are under [Model servers](/reference/http-api#model-servers) |
+| `modelEndpoints.setDefault({ harness, id }, options?)` | Chooses the one an App uses |
 | `modelEndpoints.models(id)` | Lists its models |
-| `modelEndpoints.setEnabled(id, enabled)` | Turns one on or off. Fails: use `POST /model-endpoints/{id}/enabled` |
+| `modelEndpoints.setEnabled(id, enabled, options?)` | Turns one on or off |
 | `modelEndpoints.remove(id)` | Removes one |
 
 ## machines
@@ -251,8 +235,8 @@ These are model servers of your own.
 | --- | --- |
 | `machines.list()` | Lists machines, each as `{ machine, harnesses }`. The ID is `machine.id` |
 | `machines.get(id)` | Reads one |
-| `machines.create({ request_id, name, platform })` | Adds one. `platform` is `windows`, `macos` or `linux` |
-| `machines.remove(id)` | Removes one. Fails: use `DELETE /machines/{id}` |
+| `machines.create({ name, platform }, options?)` | Adds one. `platform` is `windows`, `macos` or `linux` |
+| `machines.remove(id, options?)` | Removes one |
 
 ## bots
 
@@ -307,5 +291,5 @@ A receipt says what became of a change: `{ request_id, session_id, status, resul
 
 - **`Could not find running RMA daemon port file`:** open RMA and run the program again.
 - **An error with status 401:** the access key is wrong. If you set `RMA_TOKEN`, remove it.
-- **An error with status 422 that names `request_id`:** see [Calls that need more](#calls-that-need-more-in-version-0-2-0).
+- **An error with status 422 that names `request_id`:** you have version 0.2.0. Run `npm install @morewebs/rma-sdk@latest`.
 - **The program doesn't end:** it still follows a chat. Leave the loop on `turn.completed`.

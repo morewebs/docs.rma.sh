@@ -38,7 +38,7 @@ A push to `main` publishes the site when these checks pass.
 
 - **Add a page:** write it in `docs/`, add it to `docs/.vitepress/pages.mjs`, then run `npm run social` and `npm run urls`.
 - **Move a page:** add its old and new address to `redirects.json`. Leave the old one in `urls.json`.
-- **Describe a later RMA:** change `rma` in `release.json`, then run `npm run check` to see what no longer matches.
+- **Describe a later RMA:** change `rma` in `release.json`, then run `npm run check` to see what no longer matches. `client` is the version of `@morewebs/rma-sdk` on npm.
 
 ## License
 

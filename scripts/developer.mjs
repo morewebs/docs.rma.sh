@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
-import { api, checker, mcp, source, tag } from './release.mjs'
+import { api, checker, client, clientTypes, mcp, source, tag } from './release.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const missing = (a, b) => [...new Set(a)].filter((x) => !new Set(b).has(x))
@@ -67,9 +67,10 @@ export async function developer(pages, problem) {
     })(),
     (async () => {
       const page = '/reference/sdk'
-      const types = readFileSync(await source('packages/sdk/index.d.ts'), 'utf8')
+      const types = await clientTypes()
+      if (!pages.get(page).includes(`version ${client}.`)) problem(page, `does not say that it describes version ${client}`)
       const said = [...pages.get(page).matchAll(/^\| (`.*?`) \| /gm)].flatMap((m) => words(m[1])).map((w) => w.match(/^([\w.]+)\(/)?.[1]).filter(Boolean)
-      compare(page, 'the call', said.filter((w) => w !== 'RmaClient.connect'), members(types, 'export class OpenRemoteClient {').filter((m) => m !== 'connect'))
+      compare(page, 'the call', said.filter((w) => w !== 'RmaClient.connect'), members(types, 'export class OpenRemoteClient {').filter((m) => m !== 'connect'), `rma-sdk ${client}`)
       for (const [, name] of types.matchAll(/^export (?:declare )?(?:async )?(?:class|function|const) (\w+)/gm)) if (!pages.get(page).includes(name)) problem(page, `does not mention the export ${name}`)
     })(),
     (async () => {
@@ -117,8 +118,8 @@ async function types(pages, problem) {
   mkdirSync(join(root, '.tools'), { recursive: true })
   const folder = mkdtempSync(join(root, '.tools', 'examples-'))
   // An example in JavaScript does not say what the events of a stream hold.
-  const client = readFileSync(await source('packages/sdk/index.d.ts'), 'utf8').replaceAll('= unknown>', '= any>')
-  writeFileSync(join(folder, 'client.d.ts'), client)
+  const sdkTypes = (await clientTypes()).replaceAll('= unknown>', '= any>')
+  writeFileSync(join(folder, 'client.d.ts'), sdkTypes)
   writeFileSync(join(folder, 'bridge.d.ts'), readFileSync(await source('packages/plugin-js/index.d.ts', 'rma-sdk')))
   writeFileSync(join(folder, 'frame.d.ts'), "import type { OpenRemoteBridge } from './bridge'\ndeclare global { const openremote: OpenRemoteBridge }\n")
   const from = new Map()
