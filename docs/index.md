@@ -23,6 +23,7 @@ RMA runs coding agents such as Claude Code and Codex on your own computers, and 
   <li><a href="/start/phone-or-browser"><b>Use RMA from your phone or browser</b><span>Open the same chats on a second device.</span></a></li>
   <li><a href="/start/linux-server"><b>Add a Linux server</b><span>Run chats on a computer without a screen.</span></a></li>
   <li><a href="/start/terminal"><b>Control RMA from the terminal</b><span>Start a chat and read its answer with <code>rma-cli</code>.</span></a></li>
+  <li><a href="/start/first-plugin"><b>Build your first plugin</b><span>Add a button to RMA with two small files.</span></a></li>
 </ul>
 
 ## Learn
@@ -36,6 +37,7 @@ RMA runs coding agents such as Claude Code and Codex on your own computers, and 
   <li><a href="/learn/local-and-cloud"><b>Local and Cloud</b><span>What stays on one computer and what your devices share.</span></a></li>
   <li><a href="/learn/what-others-can-see"><b>What others can see and do</b><span>Who can read your chats, and who can act on your computer.</span></a></li>
   <li><a href="/learn/work-without-you"><b>Work that runs without you</b><span>Schedules, webhooks, bots and the Board.</span></a></li>
+  <li><a href="/learn/plugins"><b>Plugins</b><span>What they add, and how much you have to trust them.</span></a></li>
 </ul>
 
 ## Fix a problem
@@ -52,4 +54,12 @@ RMA runs coding agents such as Claude Code and Codex on your own computers, and 
 <ul class="go">
   <li><a href="/reference/apps"><b>Apps</b><span>The nine built-in Apps, how each signs in, and what each can do.</span></a></li>
   <li><a href="/reference/rma-cli"><b>rma-cli</b><span>Every command.</span></a></li>
+  <li><a href="/reference/rma-mcp"><b>rma-mcp</b><span>Let another agent start and steer RMA chats.</span></a></li>
+  <li><a href="/reference/sdk"><b>JavaScript SDK</b><span>Control RMA from Node.js.</span></a></li>
+  <li><a href="/reference/http-api"><b>HTTP API</b><span>Control RMA from any language.</span></a></li>
+  <li><a href="/reference/plugin-manifest"><b>Plugin manifest and powers</b><span>Every field of <code>openremote.json</code>.</span></a></li>
+  <li><a href="/reference/javascript-plugins"><b>JavaScript plugins</b><span>Buttons and pages in the RMA window.</span></a></li>
+  <li><a href="/reference/process-plugins"><b>Process plugins</b><span>A program of your own, with tools and hooks.</span></a></li>
+  <li><a href="/reference/webassembly-plugins"><b>WebAssembly plugins</b><span>Sandboxed tools for agents.</span></a></li>
+  <li><a href="/reference/app-plugins"><b>App plugins</b><span>Run another coding agent in RMA.</span></a></li>
 </ul>

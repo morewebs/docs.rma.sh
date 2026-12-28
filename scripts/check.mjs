@@ -6,6 +6,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { sections, site } from '../docs/.vitepress/pages.mjs'
+import { developer } from './developer.mjs'
 import { apps, commands, tag } from './release.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -132,6 +133,9 @@ for (const link of links) {
   }
 }
 
+// The pages for developers: rma-mcp, the HTTP API, the SDK and plugins.
+await developer(pages, problem)
+
 // 4. No address that was ever published stops working.
 {
   const redirects = json('redirects.json')
@@ -160,7 +164,11 @@ for (const link of links) {
 
 // 5. The old name appears only where a file, service, package or variable still has it.
 const STILL = [/~\/\.openremote\b/g, /\bopenremote\.service\b/g, /\bspace\.moreweb\.openremote\b/g, /\bOPENREMOTE_[A-Z_]+\b/g,
-  /`openremote`, RMA's earlier name/g]
+  /`openremote`, RMA's earlier name/g,
+  // Names that programs written for RMA have to use.
+  /\bopenremote\.json\b/g, /\bwindow\.openremote\b/g, /\bopenremote\.(?:version|plugin|place|view|program|composer|settings|fetch|haptic)\b/g,
+  /\.openremote\/plugin(?:s|-data)\b/g, /\bmcp__openremote__/g, /\bmetadata\.openremote\b/g, /"metadata": \{ "openremote":/g, /"openremote": "\d/g,
+  /\bX-OpenRemote-Webhook-Key\b/g, /\bOpenRemote(?:Client|Error)\b/g, /the module `openremote`/g, /`openremote` is the version/g, /\\\.openremote\\/g]
 for (const [link, text] of pages) {
   const rest = STILL.reduce((t, name) => t.replace(name, ''), text)
   for (const [found] of rest.matchAll(/open ?remote\w*/gi)) problem(link, `says ${found}. The product is called RMA`)

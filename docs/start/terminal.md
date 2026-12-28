@@ -124,3 +124,4 @@ Add `--json` to any command for JSON, or `-q` for the ID alone. `chat new`, `cha
 
 - [Every rma-cli command](/reference/rma-cli)
 - [Let one agent hand work to others](/learn/agent-teams)
+- [Control RMA from your own program](/reference/sdk)

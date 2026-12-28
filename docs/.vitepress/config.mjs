@@ -29,8 +29,24 @@ export default defineConfig({
     config(md) {
       // Wide tables scroll by themselves and never the page. The wrapper takes
       // focus, so the keyboard can scroll it too.
-      md.renderer.rules.table_open = () => '<div class="table" tabindex="0"><table>\n'
+      md.renderer.rules.table_open = () => '<div class="table" tabindex="0"><table role="table">\n'
       md.renderer.rules.table_close = () => '</table></div>\n'
+      // On a phone each row is stacked (see the theme), so a cell carries the
+      // heading of its column, and the roles keep it a table for screen readers.
+      const plain = ['What it does', 'Meaning']
+      md.core.ruler.push('stacked_tables', ({ tokens }) => {
+        let heads = [], column = 0
+        tokens.forEach((token, i) => {
+          if (token.type === 'table_open') heads = []
+          if (token.type === 'tr_open') { column = 0; token.attrSet('role', 'row') }
+          if (token.type === 'th_open') { heads.push(tokens[i + 1].content.replaceAll('`', '')); token.attrSet('role', 'columnheader') }
+          if (token.type === 'td_open') {
+            token.attrSet('role', 'cell')
+            if (column && heads.length > 2 && tokens[i + 1].content && !plain.includes(heads[column])) token.attrSet('data-label', heads[column])
+            column += 1
+          }
+        })
+      })
     },
   },
   themeConfig: {

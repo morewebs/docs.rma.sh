@@ -37,3 +37,4 @@ A chat forgets when it ends. Use a bot when the next conversation should build o
 
 - [A chat stopped](/guides/chat-stopped)
 - [Control RMA from the terminal](/start/terminal)
+- [Make an automation from a program](/reference/http-api)

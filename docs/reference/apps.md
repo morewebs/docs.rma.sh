@@ -103,7 +103,7 @@ Sign in with ChatGPT. On Windows, RMA runs Freehand through WSL, the Windows Sub
 
 Open **Settings > Apps** and select **Add another App**. Cursor Agent, GitHub Copilot and Hermes are ready to choose. For any other ACP agent, enter the command that starts it.
 
-[Plugins](https://github.com/morewebs/RMA/blob/main/docs/harness-plugins.md) can add Apps too.
+A plugin can add an App too. See [App plugins](/reference/app-plugins).
 
 ## Next
 

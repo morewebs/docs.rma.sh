@@ -394,7 +394,7 @@ These are MCP servers that RMA gives to your agents.
 
 ## rma-cli mcp
 
-`rma-cli mcp` runs RMA's own MCP server, so that another assistant on this computer can use RMA. It talks over standard input and output, and an assistant starts it for you.
+`rma-cli mcp` runs RMA's own MCP server, so that another assistant on this computer can use RMA. It talks over standard input and output, and an assistant starts it for you. [rma-mcp](/reference/rma-mcp) says how to connect one and lists every tool.
 
 | Option | What it does |
 | --- | --- |

@@ -6,6 +6,7 @@ export const sections = [
     { text: 'Use RMA from your phone or browser', link: '/start/phone-or-browser' },
     { text: 'Add a Linux server', link: '/start/linux-server' },
     { text: 'Control RMA from the terminal', link: '/start/terminal' },
+    { text: 'Build your first plugin', link: '/start/first-plugin' },
   ] },
   { text: 'Learn', items: [
     { text: 'Why RMA', link: '/learn/why-rma' },
@@ -16,6 +17,7 @@ export const sections = [
     { text: 'Local and Cloud', link: '/learn/local-and-cloud' },
     { text: 'What others can see and do', link: '/learn/what-others-can-see' },
     { text: 'Work that runs without you', link: '/learn/work-without-you' },
+    { text: 'Plugins', link: '/learn/plugins' },
   ] },
   { text: 'Fix a problem', items: [
     { text: 'Windows or macOS blocks RMA', link: '/guides/first-open-blocked' },
@@ -26,6 +28,14 @@ export const sections = [
   { text: 'Reference', items: [
     { text: 'Apps', link: '/reference/apps' },
     { text: 'rma-cli', link: '/reference/rma-cli' },
+    { text: 'rma-mcp', link: '/reference/rma-mcp' },
+    { text: 'JavaScript SDK', link: '/reference/sdk' },
+    { text: 'HTTP API', link: '/reference/http-api' },
+    { text: 'Plugin manifest and powers', link: '/reference/plugin-manifest' },
+    { text: 'JavaScript plugins', link: '/reference/javascript-plugins' },
+    { text: 'Process plugins', link: '/reference/process-plugins' },
+    { text: 'WebAssembly plugins', link: '/reference/webassembly-plugins' },
+    { text: 'App plugins', link: '/reference/app-plugins' },
   ] },
 ]
 

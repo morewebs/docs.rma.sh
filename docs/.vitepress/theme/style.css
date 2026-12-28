@@ -117,6 +117,16 @@ body { font-synthesis:none; }
 .vp-doc th { font-size:.92rem; font-weight:640; color:var(--vp-c-text-2); }
 .vp-doc td:first-child { min-width:9rem; }
 .vp-doc td:last-child, .vp-doc th:last-child { padding-right:0; }
+/* On a phone a row is stacked: its first cell leads, the others follow under it. */
+@media (max-width:639px) {
+  .vp-doc table, .vp-doc tbody, .vp-doc tr, .vp-doc td { display:block; }
+  .vp-doc thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .vp-doc tr + tr { margin-top:1.1rem; }
+  .vp-doc td { padding:0 0 .2rem; overflow-wrap:anywhere; }
+  .vp-doc td:first-child { font-weight:600; }
+  .vp-doc td:empty { display:none; }
+  .vp-doc td[data-label]::before { content:attr(data-label) ": "; color:var(--vp-c-text-2); }
+}
 
 /* Headings of the page */
 .VPDocAsideOutline .content { border-left:0; padding-left:0; }
