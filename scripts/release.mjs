@@ -3,7 +3,7 @@
 // checksums are verified. Downloads are kept in .tools/<tag>/.
 import { execFile, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -167,4 +167,23 @@ export async function apps() {
   const names = text.match(/const NAMES = \{([\s\S]*?)\n\}/)[1]
   const beta = text.match(/const BETA = new Set\(\[([^\]]*)\]\)/)[1]
   return [...names.matchAll(/^\s*'?([\w-]+)'?: '([^']+)'/gm)].map(([, id, name]) => ({ id, name, beta: beta.includes(`'${id}'`) }))
+}
+
+// What the RMA window itself says about its settings, shortcuts and commands.
+// Its lists read other files of src/, so the whole folder is kept.
+export async function app() {
+  const folder = join(tools, 'app')
+  if (!existsSync(folder)) {
+    const part = `${folder}.part`
+    rmSync(part, { recursive: true, force: true })
+    mkdirSync(part, { recursive: true })
+    writeFileSync(join(part, 'rma.tar.gz'), await get(`https://codeload.github.com/morewebs/RMA/tar.gz/refs/tags/${tag}`))
+    const top = `RMA-${tag.slice(1)}`
+    await run('tar', ['-xzf', 'rma.tar.gz', '--strip-components=1', `${top}/src`, `${top}/package.json`], { cwd: part })
+    rmSync(join(part, 'rma.tar.gz'))
+    renameSync(part, folder)
+  }
+  const load = (name) => import(pathToFileURL(join(folder, 'src', name)))
+  const [settings, shortcuts, menus, own] = await Promise.all(['settings-search.js', 'shortcuts.js', 'composer-menus.js', 'app-settings-pages.js'].map(load))
+  return { folder, settings, shortcuts, commands: menus.OPENREMOTE_COMMANDS, appPages: own.APP_PAGES }
 }

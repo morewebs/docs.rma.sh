@@ -25,6 +25,7 @@ npm run check
 - a link or an anchor leads nowhere
 - the Apps page differs from the Apps in the release
 - the `rma-cli` page misses or invents a command or an option, or an example uses one that doesn't exist
+- the pages about settings, keyboard shortcuts and slash commands miss or invent one
 - the pages for developers miss or invent an `rma-mcp` tool, an HTTP address, an SDK call, or a call, an icon or a power for plugins
 - a plugin manifest is refused by the plugin tools, or a JavaScript example doesn't match the published types
 - a page or heading that was once published is gone without a redirect

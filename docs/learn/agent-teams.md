@@ -39,7 +39,7 @@ A worker asks you, and not the lead. Its requests appear in the worker's own cha
 
 ## Limits
 
-A lead can have 4 workers at a time. Workers can start workers of their own, 2 levels deep, with at most 8 running in all. You can change this under **Settings > Worker chats**.
+A lead can have 4 workers at a time. Workers can start workers of their own, 2 levels deep, with at most 8 running in all. You can change this under [**Settings > Worker chats**](/reference/settings#worker-chats).
 
 Every worker uses your account's limits for its App, so four workers use them up faster than one.
 

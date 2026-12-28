@@ -53,6 +53,9 @@ RMA runs coding agents such as Claude Code and Codex on your own computers, and 
 
 <ul class="go">
   <li><a href="/reference/apps"><b>Apps</b><span>The nine built-in Apps, how each signs in, and what each can do.</span></a></li>
+  <li><a href="/reference/settings"><b>Settings</b><span>What each setting does, and its default.</span></a></li>
+  <li><a href="/reference/shortcuts"><b>Keyboard shortcuts</b><span>Every key, and how to change one.</span></a></li>
+  <li><a href="/reference/slash-commands"><b>Slash commands</b><span>What you can type after <code>/</code> in a message.</span></a></li>
   <li><a href="/reference/rma-cli"><b>rma-cli</b><span>Every command.</span></a></li>
   <li><a href="/reference/rma-mcp"><b>rma-mcp</b><span>Let another agent start and steer RMA chats.</span></a></li>
   <li><a href="/reference/sdk"><b>JavaScript SDK</b><span>Control RMA from Node.js.</span></a></li>

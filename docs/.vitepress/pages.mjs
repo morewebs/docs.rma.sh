@@ -27,6 +27,9 @@ export const sections = [
   ] },
   { text: 'Reference', items: [
     { text: 'Apps', link: '/reference/apps' },
+    { text: 'Settings', link: '/reference/settings' },
+    { text: 'Keyboard shortcuts', link: '/reference/shortcuts' },
+    { text: 'Slash commands', link: '/reference/slash-commands' },
     { text: 'rma-cli', link: '/reference/rma-cli' },
     { text: 'rma-mcp', link: '/reference/rma-mcp' },
     { text: 'JavaScript SDK', link: '/reference/sdk' },

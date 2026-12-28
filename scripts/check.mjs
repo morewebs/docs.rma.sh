@@ -6,6 +6,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { sections, site } from '../docs/.vitepress/pages.mjs'
+import { theApp } from './app.mjs'
 import { developer } from './developer.mjs'
 import { apps, commands, tag } from './release.mjs'
 
@@ -135,6 +136,9 @@ for (const link of links) {
 
 // The pages for developers: rma-mcp, the HTTP API, the SDK and plugins.
 await developer(pages, problem)
+
+// The pages about the window: settings, keyboard shortcuts and slash commands.
+await theApp(pages, problem)
 
 // 4. No address that was ever published stops working.
 {

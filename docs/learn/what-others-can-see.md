@@ -51,7 +51,7 @@ If a computer holds something an agent must never touch, run RMA under a separat
 An assistant such as Claude can use RMA from outside. There are two ways, and both are off until you turn them on:
 
 - **Cloud MCP** lets it work with your synced chats and machines.
-- **Machine MCP** lets it read files, edit them and run commands on one computer. You turn it on at that computer, under **Settings > Other assistants**, and choose how much it may do.
+- **Machine MCP** lets it read files, edit them and run commands on one computer. You turn it on at that computer, under [**Settings > Other assistants**](/reference/settings#other-assistants), and choose how much it may do.
 
 **Warning:** both use Cloud features, a setting for your whole account. While it is on, moreweb's server is one of your devices. It can read and act on your synced chats and machines, so this part isn't end-to-end encrypted.
 

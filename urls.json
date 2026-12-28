@@ -351,5 +351,52 @@
   "requests-to-the-user",
   "accounts",
   "if-it-doesn-t-work"
+ ],
+ "/reference/settings": [
+  "account",
+  "appearance",
+  "sidebar",
+  "startup-window",
+  "startup",
+  "window",
+  "notifications",
+  "sounds",
+  "quiet-hours",
+  "island",
+  "focus-timer",
+  "keyboard-shortcuts",
+  "chats-projects",
+  "projects",
+  "chats-outside-rma",
+  "archived-chats",
+  "apps",
+  "options-of-opencode-pi-agent-and-freehand",
+  "worker-chats",
+  "models",
+  "mcp-servers",
+  "plugins",
+  "browser",
+  "browsing-privacy",
+  "data-downloads",
+  "other-assistants",
+  "about",
+  "diagnostics",
+  "week-in-review"
+ ],
+ "/reference/shortcuts": [
+  "navigation",
+  "chat",
+  "pickers",
+  "layout",
+  "browser",
+  "island",
+  "change-a-shortcut"
+ ],
+ "/reference/slash-commands": [
+  "rma-s-commands",
+  "use-a-command-in-a-message",
+  "commands-of-the-app",
+  "a-command-isn-t-in-the-list",
+  "mention-files-and-chats"
  ]
 }

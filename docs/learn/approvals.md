@@ -29,7 +29,7 @@ The permission of a chat says how often it asks:
 | **Auto** | An AI reviews each command and decides what needs you |
 | **Bypass permissions** | Never asks |
 
-To change it, select the permission below the message box, or press Ctrl+P (Command+P on a Mac). An App shows only the modes it supports, and starts on its own default: Codex on **Accept edits**, most others on **Manual**.
+To change it, select the permission below the message box, or press Ctrl+P (Command+P on a Mac). [More shortcuts](/reference/shortcuts). An App shows only the modes it supports, and starts on its own default: Codex on **Accept edits**, most others on **Manual**.
 
 Use **Bypass permissions** only where a mistake can't hurt, such as a virtual machine or a separate user account.
 

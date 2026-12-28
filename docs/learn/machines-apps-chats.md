@@ -23,7 +23,7 @@ One App can have several accounts, such as one for work and one of your own. Add
 
 A chat is one conversation. It has an App, a model, a permission and a folder. You can change the App, the model and the permission as you go.
 
-A **turn** is one message from you and everything the agent does until it stops. While a turn runs, your next message waits in a queue. To change the agent's direction at once, steer it: press Ctrl+Enter, or Command+Enter on a Mac, where the App supports it.
+A **turn** is one message from you and everything the agent does until it stops. While a turn runs, your next message waits in a queue. To change the agent's direction at once, steer it: press Ctrl+Enter, or Command+Enter on a Mac, where the App supports it. All keys are under [Keyboard shortcuts](/reference/shortcuts).
 
 Up to four chats fit side by side in one window. More can run behind them.
 

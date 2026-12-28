@@ -41,7 +41,7 @@ Your limits are under **Settings > Apps**. They belong to your account with the 
 
 ## Nothing happens at all
 
-If no chat answers, RMA's background service may be stuck. Open **Settings > About**, then **Diagnostics**, and select **Restart the background service**. Running chats stop, and you can go on with each by sending a message.
+If no chat answers, RMA's background service may be stuck. Open **Settings > About**, find [**Diagnostics**](/reference/settings#diagnostics), and select **Restart the background service**. Running chats stop, and you can go on with each by sending a message.
 
 If RMA still doesn't answer, close it completely and open it again.
 

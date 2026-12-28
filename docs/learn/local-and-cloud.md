@@ -21,7 +21,7 @@ Despite its name, your chats don't run in a cloud. Each one runs on one of your 
 
 ## Synced chats
 
-A chat you start in Local is private to that computer. To see it on your other devices, sync it: type `/sync` in the chat, or choose it from the chat's menu. RMA then copies the chat, including what its tools printed, to your devices.
+A chat you start in Local is private to that computer. To see it on your other devices, sync it: type [`/sync`](/reference/slash-commands) in the chat, or choose it from the chat's menu. RMA then copies the chat, including what its tools printed, to your devices.
 
 A synced chat still runs on the computer where you started it. When that computer is off, you can read the chat on your other devices, and you can't send to it.
 
