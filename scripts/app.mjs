@@ -4,6 +4,7 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { defaults } from './defaults.mjs'
 import { app, tag } from './release.mjs'
 
 // Where the search in Settings calls a row something else than its page does.
@@ -91,6 +92,8 @@ export async function theApp(pages, problem) {
     const line = text.split('\n').find((l) => l.toLowerCase().startsWith(`| ${id === 'pi' ? 'pi agent' : id} |`)) ?? ''
     for (const { label } of home.flatMap((g) => g.rows)) if (!line.includes(label)) problem(page, `does not name ${label} for the App ${id}, which is in ${tag}`)
   }
+
+  await defaults(page, tabs, problem)
 
   // Each row the page names is written on a screen of the release.
   const screens = readdirSync(join(folder, 'src'), { recursive: true }).map(String)
