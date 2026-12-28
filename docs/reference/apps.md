@@ -1,0 +1,111 @@
+---
+title: Apps
+description: The nine coding Apps built into RMA, how to sign in to each, what each can do, how each handles permissions, and how to add an agent that is not built in.
+---
+
+# Apps
+
+RMA has nine coding Apps built in. You can add any other agent that speaks ACP, the Agent Client Protocol.
+
+| App | ID |
+| --- | --- |
+| [Claude Code](#claude-code) | `claude` |
+| [Codex](#codex) | `codex` |
+| [Grok Build](#grok-build) | `grok` |
+| [Pi Agent](#pi-agent) | `pi` |
+| [OpenCode](#opencode) | `opencode` |
+| [Antigravity](#antigravity) | `agy` |
+| [Kilo Code](#kilo-code) | `kilo` |
+| [Muse Code](#muse-code), beta | `muse` |
+| [Freehand](#freehand), beta | `freehand` |
+
+The ID is the App's name in `rma-cli` and in plugins. Beta means that RMA's support for the App isn't finished.
+
+You need your own account or API key for each App. RMA adds no charge. An App's limits are those of your account.
+
+## Permissions
+
+What each App does in each [permission mode](/learn/approvals#permission-modes):
+
+| App | Manual | Other modes |
+| --- | --- | --- |
+| Claude Code | Asks | Accept edits, Plan, Auto, Bypass permissions |
+| Codex | Asks. Starts on Accept edits | Accept edits, Plan, Auto, Bypass permissions |
+| OpenCode | Asks | Accept edits, Plan, Bypass permissions |
+| Muse Code | Asks before commands. Edits project files without asking | Plan, Auto, Bypass permissions |
+| Grok Build | Refuses what needs permission, because it can't ask | Accept edits, Plan, Auto, Bypass permissions |
+| Antigravity | Refuses what needs permission, because it can't ask | Accept edits, Plan, Auto, Bypass permissions |
+| Kilo Code | Has its own modes instead: Code, Ask, Debug, Orchestrator, Plan | |
+| Pi Agent | No choice in RMA. Pi's own settings decide | |
+| Freehand | No choice in RMA. Freehand's own settings decide | |
+
+**Warning:** in Grok Build and Antigravity, **Accept edits** still refuses commands that need permission. If a chat can't get further, choose **Auto**, or **Bypass permissions** where a mistake can't hurt.
+
+## What works in each
+
+| App | Leads agent teams | Shows your limits | Fast mode | Own model server |
+| --- | --- | --- | --- | --- |
+| Claude Code | yes | yes | yes | yes |
+| Codex | yes | yes | yes | no |
+| OpenCode | yes | no | no | no |
+| Grok Build | no | yes | no | no |
+| Pi Agent | no | no | no | no |
+| Antigravity | no | yes | no | no |
+| Kilo Code | no | no | no | no |
+| Muse Code | no | yes | no | no |
+| Freehand | no | no | no | no |
+
+Every App can be a worker in a team. Every App takes files and pictures. You can set how hard the model thinks in all of them except Antigravity.
+
+## Claude Code
+
+Sign in on Anthropic's page and paste the code it shows. If your Claude Code settings already allow edits or commands, RMA [doesn't ask about them](/learn/approvals#when-an-agent-doesn-t-ask-in-manual).
+
+Several accounts need Claude Code 2.1.326 or later. Your Claude Code plugins don't come along to an added account.
+
+## Codex
+
+Sign in with a code on OpenAI's page, in the browser, or with a ChatGPT plan. A ChatGPT plan account in RMA talks to the model without Codex's tools, and only on the computer where you added it.
+
+## Grok Build
+
+Sign in on the page that Grok opens. Two people who sign in to the same Grok team count as one account.
+
+## Pi Agent
+
+Sign in with ChatGPT in the browser. You may have to paste the address that you land on. Several accounts need Pi 0.99.0 or later, and an added account uses ChatGPT only.
+
+Pi and Codex use the same port while they wait for a browser sign-in. Finish one before you start the other.
+
+## OpenCode
+
+Sign in with ChatGPT, or use the providers you have set up in OpenCode. Several accounts need OpenCode 2.0.20 or later, and an added account runs OpenAI models only.
+
+## Antigravity
+
+Sign in on Google's page and paste the code it shows. Several accounts need Antigravity 1.6.0 or later.
+
+**Warning:** signing in to an added account may sign you out of your usual one.
+
+## Kilo Code
+
+To connect a provider, open Kilo Code in a terminal and run `/connect`. RMA uses that setup. To add an account in RMA, paste a Kilo API key, and an organization ID if you have one.
+
+## Muse Code
+
+Sign in with a code on Meta's page, or paste an API key. You can paste a key only on the computer that runs Muse Code.
+
+## Freehand
+
+Sign in with ChatGPT. On Windows, RMA runs Freehand through WSL, the Windows Subsystem for Linux.
+
+## Add another agent
+
+Open **Settings > Apps** and select **Add another App**. Cursor Agent, GitHub Copilot and Hermes are ready to choose. For any other ACP agent, enter the command that starts it.
+
+[Plugins](https://github.com/morewebs/RMA/blob/main/docs/harness-plugins.md) can add Apps too.
+
+## Next
+
+- [An App is missing or signed out](/guides/app-missing-or-signed-out)
+- [Machines, Apps and chats](/learn/machines-apps-chats)

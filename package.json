@@ -1,0 +1,23 @@
+{
+  "name": "docs.rma.sh",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs && node scripts/finish.mjs",
+    "preview": "vitepress preview docs",
+    "check": "node scripts/check.mjs",
+    "urls": "node scripts/check.mjs --urls",
+    "social": "node scripts/social.mjs"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  },
+  "overrides": {
+    "vite": "6.4.6",
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,178 @@
+{
+ "/": [
+  "start",
+  "learn",
+  "fix-a-problem",
+  "reference"
+ ],
+ "/start/first-chat": [
+  "install-rma",
+  "start-the-chat",
+  "if-you-don-t-get-an-answer",
+  "next"
+ ],
+ "/start/phone-or-browser": [
+  "with-an-account",
+  "with-a-qr-code",
+  "if-the-phone-can-t-reach-the-computer",
+  "next"
+ ],
+ "/start/linux-server": [
+  "prepare-the-server",
+  "join-it-to-your-account",
+  "start-a-chat-on-it",
+  "look-after-it",
+  "if-it-doesn-t-work",
+  "next"
+ ],
+ "/start/terminal": [
+  "install-rma-cli",
+  "start-a-chat-and-wait-for-the-answer",
+  "answer-a-request",
+  "use-it-in-a-script",
+  "if-it-doesn-t-work",
+  "next"
+ ],
+ "/learn/why-rma": [
+  "every-agent-has-its-own-window",
+  "the-work-stops-when-you-leave-the-desk",
+  "two-agents-get-in-each-other-s-way",
+  "you-start-the-same-job-every-week",
+  "what-rma-does-not-do",
+  "next"
+ ],
+ "/learn/machines-apps-chats": [
+  "app",
+  "chat",
+  "project",
+  "machine",
+  "two-kinds-of-account",
+  "next"
+ ],
+ "/learn/approvals": [
+  "requests-and-questions",
+  "permission-modes",
+  "when-an-agent-doesn-t-ask-in-manual",
+  "what-approvals-don-t-protect",
+  "next"
+ ],
+ "/learn/worktrees-and-changes": [
+  "worktree",
+  "changes",
+  "undo-a-turn",
+  "fork",
+  "clean-up-a-worktree",
+  "next"
+ ],
+ "/learn/agent-teams": [
+  "start-a-worker",
+  "reports",
+  "where-workers-work",
+  "permission",
+  "limits",
+  "stop-and-clean-up",
+  "race-one-prompt-several-apps",
+  "next"
+ ],
+ "/learn/local-and-cloud": [
+  "local",
+  "cloud",
+  "synced-chats",
+  "how-your-devices-reach-each-other",
+  "paired-phone",
+  "next"
+ ],
+ "/learn/what-others-can-see": [
+  "who-can-see-what",
+  "what-a-signed-in-device-can-do",
+  "remove-a-device",
+  "agents-run-as-you",
+  "assistants-from-outside-cloud-mcp-and-machine-mcp",
+  "the-full-list",
+  "next"
+ ],
+ "/learn/work-without-you": [
+  "automations",
+  "permission-without-you",
+  "bots",
+  "the-board",
+  "next"
+ ],
+ "/guides/first-open-blocked": [
+  "check-the-download",
+  "windows",
+  "macos",
+  "linux",
+  "updates"
+ ],
+ "/guides/app-missing-or-signed-out": [
+  "not-installed",
+  "not-signed-in",
+  "it-says-ready-but-the-chat-fails",
+  "one-account-works-and-another-doesn-t",
+  "next"
+ ],
+ "/guides/machine-offline": [
+  "a-desktop-or-laptop",
+  "a-linux-server",
+  "a-phone-paired-by-qr-code",
+  "your-chats-in-the-meantime"
+ ],
+ "/guides/chat-stopped": [
+  "it-waits-for-you",
+  "the-app-s-limit-is-reached",
+  "it-stopped-unexpectedly",
+  "nothing-happens-at-all",
+  "report-it"
+ ],
+ "/reference/apps": [
+  "permissions",
+  "what-works-in-each",
+  "claude-code",
+  "codex",
+  "grok-build",
+  "pi-agent",
+  "opencode",
+  "antigravity",
+  "kilo-code",
+  "muse-code",
+  "freehand",
+  "add-another-agent",
+  "next"
+ ],
+ "/reference/rma-cli": [
+  "how-commands-take-input",
+  "options-for-every-command",
+  "exit-codes",
+  "check-rma",
+  "rma-cli-daemon",
+  "rma-cli-chat",
+  "find-and-read",
+  "start-and-send",
+  "stop-and-go-on",
+  "change",
+  "undo-and-fork",
+  "look-around-a-project",
+  "rma-cli-approval",
+  "rma-cli-team",
+  "rma-cli-app",
+  "rma-cli-acp",
+  "rma-cli-endpoint",
+  "rma-cli-project",
+  "rma-cli-cloud",
+  "rma-cli-device",
+  "rma-cli-machine",
+  "rma-cli-pair",
+  "rma-cli-automation",
+  "rma-cli-bot",
+  "rma-cli-plugin",
+  "rma-cli-marketplace",
+  "rma-cli-skill",
+  "rma-cli-mcp-server",
+  "rma-cli-mcp",
+  "rma-cli-github",
+  "rma-cli-browser",
+  "rma-cli-push",
+  "everything-else"
+ ]
+}
