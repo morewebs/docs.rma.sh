@@ -9,7 +9,7 @@ Install RMA, pick a coding App you already use, and ask it something about your 
 
 You need:
 
-- a computer with Windows (x64), macOS or Linux (x86_64)
+- a computer with Windows (x64), macOS or Linux (x86_64). On Linux: Ubuntu 22.04, Linux Mint 21, Debian 12 or anything newer
 - an account or API key for one coding App, such as Claude Code or Codex
 
 ## Install RMA

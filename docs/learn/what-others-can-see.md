@@ -14,8 +14,9 @@ RMA lets a phone steer programs that can change files on your computer. Before y
 | The company behind an App | the prompts and code that App sends, as without RMA | your other chats and devices |
 | Your signed-in devices | the chats you sync | chats you haven't synced |
 | A phone paired by QR code | every chat on that one computer | your files and other devices |
+| Your team | the messages of chats you [share with it](/learn/teams#share-a-chat), the pictures in them and the names of the steps | files, what a step read or changed, and your other chats |
 | moreweb's relay | which devices are connected, when, and how much they send | what they send |
-| moreweb's account server | your email, your settings, the names and public keys of your devices, and your teams | your chats and code, unless you turn on Cloud features |
+| moreweb's account server | your email, your settings, the names and public keys of your devices, your teams, and the titles of chats you share with one | your chats and code, unless you turn on Cloud features |
 
 ## What a signed-in device can do
 
@@ -45,6 +46,12 @@ A removed device can't reach your machines any more. RMA deletes the synced chat
 An agent can do what your user account can do on that computer. RMA doesn't put it in a sandbox. [Approvals](/learn/approvals) hold it back only while you read what you allow.
 
 If a computer holds something an agent must never touch, run RMA under a separate user account or in a virtual machine.
+
+## Programs on this computer: rma-mcp
+
+A program such as Cursor can use RMA through [`rma-mcp`](/reference/rma-mcp). It can do nothing until you allow it, and you choose what: read chats, start them, answer their requests and more. Take it back at any time under [**Settings > Connected apps**](/reference/settings#connected-apps).
+
+This holds for programs you connect yourself. It can't hold back a hostile one, because any program that runs as you can read RMA's files.
 
 ## Assistants from outside: Cloud MCP and Machine MCP
 

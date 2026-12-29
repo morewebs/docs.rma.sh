@@ -5,13 +5,14 @@ description: Find out why a chat in RMA stopped, whether it waits for you, hit a
 
 # A chat stopped
 
-A chat that does nothing is in one of five states. The line above the message box, or in the chat's header, tells you which.
+A chat that does nothing is in one of six states. The line above the message box, or in the chat's header, tells you which.
 
 | What you see | Why | What to do |
 | --- | --- | --- |
 | A request or a question | The agent waits for you | [Answer it](#it-waits-for-you) |
 | "limit is reached" | Your account with the App is used up | [Wait, or change the App](#the-app-s-limit-is-reached) |
 | "RMA was closed" or "RMA restarted while this chat was working" | RMA ended during the turn | Send a message to go on |
+| "could not start" | The App never got going | [Try again, or use another App](#the-app-could-not-start) |
 | "This chat stopped unexpectedly" | The App failed | [Read the reason](#it-stopped-unexpectedly) |
 | "offline" | The machine that runs it can't be reached | [Bring the machine back](/guides/machine-offline) |
 
@@ -31,6 +32,16 @@ The line says when the limit resets, if the App reports it. You can:
 - go on now in another App: select the button that names one, such as **Continue in Codex**, or choose from the list beside it. It gets the earlier messages as context
 
 Your limits are under **Settings > Apps**. They belong to your account with the App's company, and RMA can't raise them.
+
+## The App could not start
+
+RMA shows what the App said before it ended, for example a missing file or a setting it doesn't understand. Your message is kept above the message box.
+
+1. If the words name a cause you can fix, fix it.
+2. Select **Try again**. RMA starts the App and sends your message.
+3. If it fails again, select the App's name below the message box, pick another App, and select **Try again**.
+
+If the App also fails in a terminal, install it again under **Settings > Apps**.
 
 ## It stopped unexpectedly
 

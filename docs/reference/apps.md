@@ -61,11 +61,23 @@ Every App can be a worker in a team. Every App takes files and pictures. You can
 
 Sign in on Anthropic's page and paste the code it shows. If your Claude Code settings already allow edits or commands, RMA [doesn't ask about them](/learn/approvals#when-an-agent-doesn-t-ask-in-manual).
 
+### Suggested messages
+
+After a reply, Claude Code can suggest your next message. It stands in grey in the empty message box. Press Tab to use it or Escape to dismiss it. Nothing is sent by itself.
+
+This needs Claude Code 2.1.357 or later, and each suggestion uses a little of your plan. To turn it off, open **Settings > Apps**, select Claude Code and turn off **Suggest your next message**. Worker chats and chats on a model server of your own don't get suggestions.
+
+### Several accounts
+
 Several accounts need Claude Code 2.1.326 or later. Your Claude Code plugins don't come along to an added account.
 
 ## Codex
 
-Sign in with a code on OpenAI's page, in the browser, or with a ChatGPT plan. A ChatGPT plan account in RMA talks to the model without Codex's tools, and only on the computer where you added it.
+Sign in with a code on OpenAI's page, in the browser, or with a ChatGPT plan.
+
+If the ChatGPT desktop app is on your Windows computer or Mac, RMA uses the Codex inside it, and you don't need the Codex CLI. That Codex is updated with the ChatGPT app.
+
+A ChatGPT plan account that you add in RMA has Codex's models, tools and fast mode. It works only on the computer where you added it, and its chats don't sync.
 
 ## Grok Build
 

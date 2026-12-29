@@ -35,6 +35,7 @@ RMA runs coding agents such as Claude Code and Codex on your own computers, and 
   <li><a href="/learn/worktrees-and-changes"><b>Worktrees and changes</b><span>Keep chats apart, read what they changed and undo it.</span></a></li>
   <li><a href="/learn/agent-teams"><b>Agent teams</b><span>Let one agent hand work to others.</span></a></li>
   <li><a href="/learn/local-and-cloud"><b>Local and Cloud</b><span>What stays on one computer and what your devices share.</span></a></li>
+  <li><a href="/learn/teams"><b>Teams and shared chats</b><span>Let teammates read a chat live, and continue it themselves.</span></a></li>
   <li><a href="/learn/what-others-can-see"><b>What others can see and do</b><span>Who can read your chats, and who can act on your computer.</span></a></li>
   <li><a href="/learn/work-without-you"><b>Work that runs without you</b><span>Schedules, webhooks, bots and the Board.</span></a></li>
   <li><a href="/learn/plugins"><b>Plugins</b><span>What they add, and how much you have to trust them.</span></a></li>

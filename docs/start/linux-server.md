@@ -18,7 +18,7 @@ You need:
 
 2. Install at least one coding App for that user and sign in to it. For Claude Code or Codex, follow the App's own instructions.
 
-   RMA looks for Apps in `~/.local/bin`, `~/.npm-global/bin`, `~/.bun/bin`, `/usr/local/bin`, `/usr/bin` and `/bin`.
+   RMA finds Apps on that user's `PATH` and in the folders of common tools, such as npm, nvm and Bun.
 
 ## Join it to your account
 

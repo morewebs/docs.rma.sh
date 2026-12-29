@@ -15,6 +15,7 @@ export const sections = [
     { text: 'Worktrees and changes', link: '/learn/worktrees-and-changes' },
     { text: 'Agent teams', link: '/learn/agent-teams' },
     { text: 'Local and Cloud', link: '/learn/local-and-cloud' },
+    { text: 'Teams and shared chats', link: '/learn/teams' },
     { text: 'What others can see and do', link: '/learn/what-others-can-see' },
     { text: 'Work that runs without you', link: '/learn/work-without-you' },
     { text: 'Plugins', link: '/learn/plugins' },

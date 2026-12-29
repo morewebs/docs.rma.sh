@@ -172,7 +172,9 @@ const STILL = [/~\/\.openremote\b/g, /\bopenremote\.service\b/g, /\bspace\.morew
   // Names that programs written for RMA have to use.
   /\bopenremote\.json\b/g, /\bwindow\.openremote\b/g, /\bopenremote\.(?:version|plugin|place|view|program|composer|settings|fetch|haptic)\b/g,
   /\.openremote\/plugin(?:s|-data)\b/g, /\bmcp__openremote__/g, /\bmetadata\.openremote\b/g, /"metadata": \{ "openremote":/g, /"openremote": "\d/g,
-  /\bX-OpenRemote-Webhook-Key\b/g, /\bOpenRemote(?:Client|Error)\b/g, /the module `openremote`/g, /`openremote` is the version/g, /\\\.openremote\\/g]
+  /\bX-OpenRemote-Webhook-Key\b/g, /\bOpenRemote(?:Client|Error)\b/g, /the module `openremote`/g, /`openremote` is the version/g, /\\\.openremote\\/g,
+  // Where npx keeps the programs it downloads.
+  /[\\/]moreweb[\\/]openremote`/g]
 for (const [link, text] of pages) {
   const rest = STILL.reduce((t, name) => t.replace(name, ''), text)
   for (const [found] of rest.matchAll(/open ?remote\w*/gi)) problem(link, `says ${found}. The product is called RMA`)

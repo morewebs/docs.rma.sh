@@ -60,6 +60,19 @@ In a terminal, [`rma-cli chat commands`](/reference/rma-cli) prints the list for
 - **It belongs to a project:** check that the chat runs in that project's folder. `/status` shows it.
 - **Grok Build and Antigravity** show their own commands only once the chat has begun.
 
+## Bring work into a message
+
+Select the **+** button beside the message box to add something to your message. The menu lists only what is there to add:
+
+- **Files and photos**, up to 10 MB for a document
+- the page that is open in RMA's browser, or **Another page**
+- **Issue or PR**, from the project's repository on GitHub. This uses the `gh` command's sign-in on the computer that runs the chat
+- **Changes**, everything in the project that isn't committed yet
+- **Another chat** and **Project file**, which do the same as `@`
+- actions of your plugins
+
+What you add stands above the message as an attachment. You can open or remove it before you send.
+
 ## Mention files and chats
 
 Type `@` to point the agent at a file of the project, one of the App's agents, an MCP server or another chat. In a new chat, `@` also lists your bots.

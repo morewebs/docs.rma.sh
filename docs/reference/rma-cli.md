@@ -399,7 +399,7 @@ These are MCP servers that RMA gives to your agents.
 | Option | What it does |
 | --- | --- |
 | `--read-only` | Lets the assistant look and not change |
-| `--scopes` | Allows only these scopes, such as `chats:read,approvals:answer` |
+| `--scopes` | Asks only for these [scopes](/reference/rma-mcp#scopes), such as `chats:read,approvals:answer` |
 | `--toolsets` | Adds tools for `bots`, `automations`, `plugins`, `browser`, `github`, `ops` or `all`. The default is `core` |
 | `--allow-domains`, `--deny-domains` | Allows or refuses whole areas, such as `chats` or `plugins` |
 | `--allow-devices` | Allows only these devices, by ID or `local` |
@@ -407,6 +407,16 @@ These are MCP servers that RMA gives to your agents.
 | `--allow-self-control` | Lets a chat that RMA runs control itself. Off by default |
 
 **Warning:** `--allow-self-control` lets an agent approve its own requests.
+
+## rma-cli mcp-app
+
+These are the apps that use RMA through `rma-mcp`. [One can do nothing until you allow it](/reference/rma-mcp#allow-it-in-rma).
+
+| Command | What it does |
+| --- | --- |
+| `rma-cli mcp-app list` | Lists them, with the ones that wait for your answer |
+| `rma-cli mcp-app allow <app>` | Shows what the app asks for, and allows it once you type yes. `--permissions chats:read,chats:prompt` allows only those. It needs a terminal, so a script can't run it |
+| `rma-cli mcp-app remove <app>` | Takes everything back. The app has to ask again |
 
 ## rma-cli github
 

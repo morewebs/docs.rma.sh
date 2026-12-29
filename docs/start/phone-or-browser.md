@@ -45,7 +45,7 @@ Send a message from the phone. The answer appears on both devices.
 2. Under **Pair a phone**, select the QR code to show it. It works once, for five minutes.
 3. Scan it with the phone's camera, open the link and select **Connect phone**.
 
-The phone shows the computer's chats. To disconnect it later, open **Mobile** again, find it under **Paired phones** and select **Remove**.
+The phone shows the computer's chats. To disconnect it later, open **Mobile** again, find it under **Paired phones**, select **Remove**, then **Remove access**.
 
 ## If the phone can't reach the computer
 

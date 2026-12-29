@@ -142,6 +142,11 @@ RMA's window uses more addresses than these. They can change in any version, so 
 | `GET /sessions/{id}/recovery` | Whether a stopped chat can go on | |
 | `POST /sessions/{id}/title` | Renames a chat | `request_id`, `title` |
 | `POST /sessions/{id}/settings` | Changes model, effort, fast mode or permission | `request_id`, `model?`, `effort?`, `fast?`, `permission_mode?` |
+| `GET /sessions/{id}/share` | The [team](/learn/teams#share-a-chat) a chat is shared with, as `share`, or `null` | |
+| `POST /sessions/{id}/share` | Shares a chat that runs on this computer. **The whole team can read its messages** | `team_id` |
+| `DELETE /sessions/{id}/share` | Stops sharing it | |
+| `POST /sessions/from-shared` | Makes a stopped chat that begins with messages you give | `harness`, `messages`: a list of `role` and `text`, `title?`, `from?`, `synced?`, `model?`, `effort?`, `fast?`, `permission_mode?` |
+| `POST /cloud/shared-chats/ask` | Reads a chat that a teammate shares | `team`, `share`, `key`, `question` |
 | `GET /search` | Finds bots and chats by title or text | `?q=`, `?limit=`, `?messages=` |
 
 ### Requests from agents
@@ -180,6 +185,7 @@ RMA's window uses more addresses than these. They can change in any version, so 
 | `POST /harnesses/{id}/catalog/refresh` | Reads the models of a plugin's App again | `request_id` |
 | `GET /harnesses/{id}/settings` | An App's own settings, with secrets removed | |
 | `PUT /harnesses/{id}/settings` | Saves them | The settings as you read them, with your changes |
+| `PATCH /harnesses/{id}/preferences` | Turns [suggested messages](/reference/apps#suggested-messages) on or off | `prompt_suggestions` |
 | `POST /harnesses/{id}/provider-auth` | Sets or removes an API key an App uses | `action`, `provider?`, `api_key?` |
 | `POST /harnesses/updates/check` | Looks for newer versions of installed Apps | |
 | `POST /machines/{id}/harnesses/{harness}/update` | Updates an App | `request_id` |
@@ -285,6 +291,17 @@ Send a webhook's key in the `X-OpenRemote-Webhook-Key` header, or as `?key=`.
 | `POST /mcp-servers` | Adds one | `request_id`, `machine`, `name`, `detail`, `command`, `needs_key` |
 | `POST /mcp-servers/{id}/enabled` | Turns one on or off | `request_id`, `enabled` |
 | `DELETE /mcp-servers/{id}` | Removes one | `?request_id=` |
+
+### Connected apps
+
+Apps that use RMA through [`rma-mcp`](/reference/rma-mcp#allow-it-in-rma).
+
+| Address | What it does | Send |
+| --- | --- | --- |
+| `GET /mcp-apps` | Lists them as `apps`, and every permission there is as `permissions` | |
+| `POST /mcp-apps/ask` | For `rma-mcp`: names an app and reads what it may do. An unknown app is added, and waits for the user | `permissions`, `name?` |
+| `PUT /mcp-apps/{id}` | Allows an app some of what it asked for, or refuses it | `state`: `allowed` or `refused`, `granted?`: a list of permissions |
+| `DELETE /mcp-apps/{id}` | Forgets an app, so that it has to ask again | |
 
 ### Model servers
 

@@ -89,7 +89,8 @@
   "agents-run-as-you",
   "assistants-from-outside-cloud-mcp-and-machine-mcp",
   "the-full-list",
-  "next"
+  "next",
+  "programs-on-this-computer-rma-mcp"
  ],
  "/learn/work-without-you": [
   "automations",
@@ -123,7 +124,8 @@
   "the-app-s-limit-is-reached",
   "it-stopped-unexpectedly",
   "nothing-happens-at-all",
-  "report-it"
+  "report-it",
+  "the-app-could-not-start"
  ],
  "/reference/apps": [
   "permissions",
@@ -138,7 +140,9 @@
   "muse-code",
   "freehand",
   "add-another-agent",
-  "next"
+  "next",
+  "suggested-messages",
+  "several-accounts"
  ],
  "/reference/rma-cli": [
   "how-commands-take-input",
@@ -173,7 +177,8 @@
   "rma-cli-github",
   "rma-cli-browser",
   "rma-cli-push",
-  "everything-else"
+  "everything-else",
+  "rma-cli-mcp-app"
  ],
  "/start/first-plugin": [
   "make-the-plugin",
@@ -220,7 +225,10 @@
   "rma-browser-state",
   "rma-github-query",
   "rma-projects-list",
-  "if-it-doesn-t-work"
+  "if-it-doesn-t-work",
+  "allow-it-in-rma",
+  "update-an-older-rma-mcp",
+  "limit-what-it-can-ask-for"
  ],
  "/reference/sdk": [
   "install",
@@ -275,7 +283,8 @@
   "machine-mcp",
   "chats-you-had-outside-rma",
   "small-things-for-the-window",
-  "if-it-doesn-t-work"
+  "if-it-doesn-t-work",
+  "connected-apps"
  ],
  "/reference/plugin-manifest": [
   "example",
@@ -350,7 +359,8 @@
   "messages-from-the-driver",
   "requests-to-the-user",
   "accounts",
-  "if-it-doesn-t-work"
+  "if-it-doesn-t-work",
+  "suggested-messages"
  ],
  "/reference/settings": [
   "account",
@@ -381,7 +391,8 @@
   "other-assistants",
   "about",
   "diagnostics",
-  "week-in-review"
+  "week-in-review",
+  "connected-apps"
  ],
  "/reference/shortcuts": [
   "navigation",
@@ -397,6 +408,20 @@
   "use-a-command-in-a-message",
   "commands-of-the-app",
   "a-command-isn-t-in-the-list",
-  "mention-files-and-chats"
+  "mention-files-and-chats",
+  "bring-work-into-a-message"
+ ],
+ "/learn/teams": [
+  "start-a-team",
+  "let-people-join-without-an-invitation",
+  "join-a-team",
+  "roles",
+  "share-a-chat",
+  "stop-sharing",
+  "continue-a-teammate-s-chat",
+  "tell-the-team-how-to-sign-in-to-apps",
+  "leave-or-delete-a-team",
+  "if-it-doesn-t-work",
+  "next"
  ]
 }

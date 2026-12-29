@@ -27,6 +27,8 @@ A synced chat still runs on the computer where you started it. When that compute
 
 A chat you start in Cloud is synced from the beginning.
 
+Syncing shows a chat to you alone, on your own devices. To show it to other people, [share it with a team](/learn/teams#share-a-chat).
+
 ## How your devices reach each other
 
 Your devices don't need to be on the same network, and you open no ports. Each one connects out to a **relay**, a server that passes messages along. The messages are encrypted on one device and decrypted on the other, so the relay can't read them, and it keeps no chats.

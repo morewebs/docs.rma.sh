@@ -17,7 +17,7 @@ If you installed the App yourself and RMA doesn't see it:
 
 1. Open a terminal and run the App's command, for example `claude --version`. If that fails, the App isn't installed correctly. Follow the App's own instructions.
 2. If it works, close RMA completely and open it again. RMA may have started before the App was installed.
-3. On a Linux server, the App has to be in a folder where the service looks: `~/.local/bin`, `~/.npm-global/bin`, `~/.bun/bin`, `/usr/local/bin`, `/usr/bin` or `/bin`. Then restart the service:
+3. RMA looks in the folders on your `PATH` and in those of common tools, such as npm, nvm, Volta, Bun and Homebrew. If the App is somewhere else, add its folder to the `PATH` of your shell. On a Linux server, then restart the service:
 
    ```sh
    systemctl --user restart openremote.service
@@ -31,13 +31,13 @@ If you sign in to an App on another machine, the last page may fail to open, bec
 
 ## It says Ready, but the chat fails
 
-RMA shows the sign-in that the App reports. If the company has ended that sign-in, you find out when you send a message. The chat then stops with a line such as:
+An App can keep a sign-in that its company has already ended. You find out when you send a message. The chat then stops with a line such as:
 
 ```text
 Your access token could not be refreshed because your refresh token was revoked. Please log out and sign in again.
 ```
 
-Sign out of the App and in again. In a terminal, Codex does this with `codex logout` and `codex login`. Then send your message again in the same chat.
+Sign in to the App again. Codex then shows as **Not signed in**, so you can do it under **Settings > Apps**. For an App that still says **Ready**, sign out first. Then send your message again in the same chat.
 
 ## One account works and another doesn't
 

@@ -88,9 +88,14 @@ export async function theApp(pages, problem) {
     if (section === 'keyboard' && !['keyboard-stale', 'keyboard-reset'].includes(key)) continue // Compared above, with their keys.
     if (!where?.includes(`| ${name} |`) && !where?.includes(`**${name}**`)) problem(where === shortcutsPage ? '/reference/shortcuts' : page, `does not describe ${name}, which is in ${tag}`)
   }
-  for (const [id, { home }] of Object.entries(appPages)) {
-    const line = text.split('\n').find((l) => l.toLowerCase().startsWith(`| ${id === 'pi' ? 'pi agent' : id} |`)) ?? ''
-    for (const { label } of home.flatMap((g) => g.rows)) if (!line.includes(label)) problem(page, `does not name ${label} for the App ${id}, which is in ${tag}`)
+  // The options of an App, by group. A fold counts as one, and is named without what is in it.
+  const options = tabs.get('Apps') ?? ''
+  for (const [id, groups] of Object.entries(appPages)) {
+    const line = options.split('\n').find((l) => l.toLowerCase().startsWith(`| ${id === 'pi' ? 'pi agent' : id} |`)) ?? ''
+    const ours = [...line.matchAll(/\*\*([^*]+?)[:.]\*\*([^*]*)/g)].map(([, title, rows]) => [title, rows.trim().replace(/(\.| \|)$/, '')].join(': '))
+    const theirs = groups.map((g) => (g.kind === 'providers' ? 'Providers: ' : `${g.title}: ${g.rows.map((r) => r.label).join(', ')}`))
+    for (const group of missing(theirs, ours)) problem(page, `does not have these options for the App ${id}, which are in ${tag}: ${group}`)
+    for (const group of missing(ours, theirs)) problem(page, `has these options for the App ${id}, which are not in ${tag}: ${group}`)
   }
 
   await defaults(page, tabs, problem)
@@ -100,8 +105,7 @@ export async function theApp(pages, problem) {
     .filter((f) => /\.jsx?$/.test(f) && !/\.test\./.test(f))
     .map((f) => readFileSync(join(folder, 'src', f), 'utf8')).join('\n').replaceAll('&apos;', '\'').replaceAll('’', '\'')
   for (const part of tabs.values()) {
-    if (part.includes('\n| App |')) continue
-    for (const row of part.split('\n').filter((l) => /^\| (?!---|Setting \|)/.test(l))) {
+    for (const row of part.split('\n| App | Options |')[0].split('\n').filter((l) => /^\| (?!---|Setting \|)/.test(l))) {
       const name = row.slice(2).split(' | ')[0].replaceAll('’', '\'')
       if (!screens.includes(name)) problem(page, `describes ${name}, which is not in ${tag}`)
     }

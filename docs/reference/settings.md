@@ -7,7 +7,7 @@ description: Every page of RMA's Settings and what each setting does, with its d
 
 To open Settings, select the gear at the bottom of the sidebar, or press Ctrl and the comma key (Command and comma on a Mac). Type in **Search settings** to find a setting by name.
 
-A change counts at once. Only the options that OpenCode, Pi Agent and Freehand keep in files of their own wait for **Save**.
+A change counts at once. The few that wait for **Save**, such as an App's config file, show the button.
 
 Projects, Apps, worker chats, models, MCP servers and diagnostics belong to the computer that runs the chats. The rest belongs to the device in front of you. A phone and a browser show fewer pages than the desktop app.
 
@@ -16,7 +16,7 @@ Projects, Apps, worker chats, models, MCP servers and diagnostics belong to the 
 | Setting | What it does |
 | --- | --- |
 | Account | Signs you in to your moreweb account, or out of it |
-| Teams | **Open Teams**: join a team, or manage members and invitations. Teams are about people. For agents, see [Worker chats](#worker-chats) |
+| Teams | **Open Teams**: read shared chats, join a team or invite people. [Teams](/learn/teams) are about people. For agents, see [Worker chats](#worker-chats) |
 | App sign-ins | **Open Apps**: your accounts with Claude Code, Codex and the others are kept with each App |
 | Devices | This device, and how many of yours are online |
 | Privacy policy | Opens the policy |
@@ -55,12 +55,12 @@ Desktop app only.
 
 | Setting | What it does |
 | --- | --- |
-| Keep running in the tray | Closing the window leaves RMA running, so chats go on. To end RMA, quit it from the tray icon. Default: on if the computer hosts chats for your other devices |
+| Keep running in the tray | Closing the window leaves RMA running, so chats go on. To end RMA, quit it from the tray icon. On a Linux desktop that shows no tray icons, closing the window always ends RMA. Default: on if the computer hosts chats for your other devices |
 | Keep above other windows | Keeps RMA in front of other apps. Default: off |
 
 ## Notifications
 
-For each event you choose how RMA tells you. The events are **Approvals**, **Questions**, **Finished turns**, **Failures**, **Rate limits** and **Focus timer**. The row **Everything** turns a whole column on or off.
+For each event you choose how RMA tells you. The events are **Approvals**, **Questions**, **Apps that want to use RMA**, **Finished turns**, **Failures**, **Rate limits** and **Focus timer**. The row **Everything** turns a whole column on or off.
 
 | Setting | What it does |
 | --- | --- |
@@ -82,7 +82,7 @@ Under **What to tell you about**, every switch starts on.
 
 | Setting | What it does |
 | --- | --- |
-| Use quiet hours | Plays no sounds in these hours, except for approvals and questions. Default: off |
+| Use quiet hours | Plays no sounds in these hours, except for approvals, questions and apps that want to use RMA. Default: off |
 | Quiet between | The hours, in this device's time. Default: 22:00 to 08:00 |
 
 ## Island
@@ -150,16 +150,21 @@ Select an App to install or update it, sign in, add an account and see your limi
 | Use Apps without RMA's tools | Runs each App as it comes. Turns off worker chats, plugins, MCP servers, browser tools and changing the App in a chat, and hides Board, Bots, Automations and Skills. Nothing you set up is lost. Default: off |
 | Open sign-in pages automatically | Opens your default browser when you add an account. When it is off, you can open the page or copy its link. Default: off |
 | Add another App | [Adds an agent that isn't built in](/reference/apps#add-another-agent) |
+| Suggest your next message | On the page of Claude Code: [offers a next message](/reference/apps#suggested-messages) after each reply. Starts the way you have it in Claude Code |
 
 ### Options of OpenCode, Pi Agent and Freehand
 
 These three also have options of their own here. RMA writes them to the App's config file, so they count outside RMA too.
 
+A switch or a choice is saved at once, and **Undo** takes it back for a few seconds. A provider you fill in and the config file itself wait for **Save**. If the file has a mistake in it, RMA says so and changes nothing until you agree to replace it.
+
 | App | Options |
 | --- | --- |
-| OpenCode | Default model, Titles and summaries, Providers, Use your own server, Long conversations, Tools, Agents and updates, Sign-ins and keys, Config file |
-| Pi Agent | Default model, Thinking, Providers, Use your own server, Long conversations, Messages and retries, Shell and add-ons, Sign-ins and keys, Config file |
-| Freehand | Default model, Reasoning, Connections, Use your own server, Conversations, Timeouts and retries, Shell environment, Sign-ins and keys, Config file |
+| OpenCode | **Models:** Default model, Planning, Chat titles, Subagents. **Providers.** **Chats:** Compact long conversations, Start chats in, Search the web, Allow undoing file changes, Sharing, Compaction, Instructions and plugins, Code and commands. **Permissions:** Before it acts, Each tool. **OpenCode:** Updates, Config file |
+| Pi Agent | **Models:** Default model, Thinking, Models to offer. **Providers.** **Chats:** Compact long conversations, Hide thinking, Retry after a passing error, Messages sent while it works, Follow-ups, Compaction, Thinking budgets, Retries and transport, Shell, Add-ons. **Pi Agent:** Config file |
+| Freehand | **Models:** Default model, Reasoning, Without a connection. **Providers.** **Chats:** Compact long conversations, Take messages while it works, Name chats automatically, Timeouts and retries, Shell environment. **Freehand:** Config file |
+
+OpenCode's **Permissions** are for OpenCode in a terminal. A chat in RMA uses the [permission](/learn/approvals#permission-modes) you pick in the chat.
 
 ## Worker chats
 
@@ -246,6 +251,14 @@ Lets an assistant such as Claude or ChatGPT work on this computer through a link
 | Running commands | What runs at this moment, with a way to stop it |
 | Recent activity | What assistants did, with file changes that you can undo |
 | New link | Replaces the link. The old one stops at once, and every assistant needs the new one |
+
+## Connected apps
+
+Programs on your computers that use RMA through `rma-mcp`, such as Cursor or Claude Code in a terminal. One can do nothing until you [allow it](/reference/rma-mcp#allow-it-in-rma). The list also shows your other computers that are online.
+
+| Setting | What it does |
+| --- | --- |
+| Apps that use RMA | Every app that asked, what you allowed it and when it last used RMA. **Review** answers one that waits. **Change** turns single permissions on or off. **Remove** takes an app off the list, so that it has to ask again |
 
 ## About
 

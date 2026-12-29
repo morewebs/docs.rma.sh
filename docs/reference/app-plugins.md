@@ -73,6 +73,7 @@ The fields outside `harness` are under [Plugin manifest and powers](/reference/p
 | `attachments` | `true` if the driver takes pictures |
 | `one_prompt_at_a_time` | `false` if the driver takes a second message during a turn. Default: `true` |
 | `steers_mid_turn` | `true` if that message goes into the running turn. Then `one_prompt_at_a_time` can't be `true` |
+| `prompt_suggestions` | `true` if the driver can [suggest the next message](#suggested-messages). Users can turn it off on the App's page |
 | `prompt_on_command_line` | `true` if the agent gets the message on its command line. RMA then keeps messages shorter |
 | `accounts` | [How the App can have several accounts](#accounts) |
 
@@ -126,7 +127,7 @@ RMA starts one driver for each chat. They exchange JSON over standard input and 
 A short chat, from both sides:
 
 ```text
-RMA     {"type":"spawn","cwd":"/home/ana/bookshop","model":null,"permission_mode":"ask","effort":null,"resume":null,"fast":false,"mcp_servers":[],"allowed_tools":[]}
+RMA     {"type":"spawn","cwd":"/home/ana/bookshop","model":null,"permission_mode":"ask","effort":null,"resume":null,"fast":false,"mcp_servers":[],"allowed_tools":[],"prompt_suggestions":false}
 driver  {"type":"initialized","session_ref":"a1b2","model":"my-agent-large","permission_mode":"ask"}
 RMA     {"type":"prompt","text":"What does cart.js do?"}
 driver  {"type":"text_delta","text":"It adds up "}
@@ -139,7 +140,7 @@ driver  {"type":"turn_completed","subtype":"success","coarse":"completed","is_er
 
 | `type` | Fields | What to do |
 | --- | --- | --- |
-| `spawn` | `cwd`, `model`, `permission_mode`, `effort`, `resume`, `fast`, `mcp_servers`, `allowed_tools` | Start the agent in the folder `cwd`, and answer `initialized`. `resume` is the `session_ref` of an earlier run |
+| `spawn` | `cwd`, `model`, `permission_mode`, `effort`, `resume`, `fast`, `mcp_servers`, `allowed_tools`, `prompt_suggestions` | Start the agent in the folder `cwd`, and answer `initialized`. `resume` is the `session_ref` of an earlier run |
 | `prompt` | `text`, `images` | Send the message to the agent. `images` is there only with `attachments`: `{"mime", "data"}` in base64 |
 | `interrupt` | | End the turn, within 5 seconds |
 | `answer` | `harness_ref`, `choice` | The user answered a request |
@@ -160,6 +161,7 @@ driver  {"type":"turn_completed","subtype":"success","coarse":"completed","is_er
 | `approval_requested` | See below | It needs an answer from the user |
 | `decision_closed` | `harness_ref` | A request no longer needs an answer |
 | `turn_completed` | `subtype`, `coarse`, `is_error`, `error_message` | The turn is over. `coarse` is `completed`, `interrupted` or `failed`. `subtype` is the agent's own word |
+| `prompt_suggested` | `text` | A [suggestion](#suggested-messages) for the next message |
 | `model_reported` | `model` | The model in use, after a start or a change |
 | `settings_refused` | `message` | Why a change didn't happen, in one sentence |
 | `commands_listed` | `names` | The agent's commands. RMA asks `--commands` again if one is new |
@@ -170,6 +172,10 @@ driver  {"type":"turn_completed","subtype":"success","coarse":"completed","is_er
 | `closed` | | The agent is gone |
 
 Every turn has to end with one `turn_completed`. After an `interrupt` you may write it yourself, with `coarse` as `interrupted`. Never report a success the agent didn't.
+
+### Suggested messages
+
+If `prompt_suggestions` in `spawn` is `true`, the driver may send one `prompt_suggested` after each `turn_completed`. RMA shows the text in the empty message box and never sends it by itself. It drops a suggestion that comes after the next turn has started.
 
 ### Requests to the user
 

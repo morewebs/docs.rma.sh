@@ -7,7 +7,7 @@ description: Let one agent hand tasks to others, on the same App or a different 
 
 A big task fills up one agent's attention, and some parts suit another agent better. In RMA, one chat can start other chats, give each a task, and get a report back.
 
-The chat that hands out work is the **lead**. The chats it starts are **workers**. In RMA, "agent team" always means agents. **Teams** in the sidebar is about people.
+The chat that hands out work is the **lead**. The chats it starts are **workers**. In RMA, "agent team" always means agents. [**Teams**](/learn/teams) in the sidebar is about people.
 
 ## Start a worker
 
