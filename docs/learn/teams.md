@@ -13,6 +13,8 @@ You need RMA [signed in to your moreweb account](/start/phone-or-browser#with-an
 
 ## Start a team
 
+Your account needs Teams to start one. If RMA says "Teams is not included with this account", [ask for it](https://rma.sh/pricing#plans). The people you invite don't need it.
+
 1. Select **Teams** in the sidebar. If it isn't there, open **Settings > Account** and select **Open Teams**.
 2. Type a name and select **Create team**.
 3. Under **People**, type the email addresses, up to 200 at a time. Choose a [role](#roles) and select **Invite**.
@@ -94,6 +96,8 @@ Open **Settings** on the team's page. The only owner has to make somebody else a
 | "Update RMA on" a computer | The RMA there is older than 0.6.28. Update it |
 | "Computer offline" beside a shared chat | It opens when the owner's computer is on again |
 | "Sign in again to use Teams" | Your account sign-in ended. Your chats still sync. Select **Sign in again** |
+| "Teams is not included with this account" | You can join teams, but not start one. [Ask for Teams](https://rma.sh/pricing#plans) |
+| "This team is locked" | None of the team's owners has Teams any more. Nothing is deleted. You can still leave, and an owner can delete the team |
 | "Not emailed" beside an invited person | Choose **Copy link** from their menu and send it yourself |
 
 ## Next
