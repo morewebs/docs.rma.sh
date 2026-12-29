@@ -27,11 +27,24 @@ Workers can't message each other unless you allow it.
 
 A worker shares the lead's folder, unless it gets its own [worktree](/learn/worktrees-and-changes#worktree). Ask for a worktree whenever more than one agent edits files. The worktree starts from the last commit, so commit first if the worker needs your latest changes.
 
-Workers run on the same machine as their lead.
+Workers run on the same machine as their lead, unless you ask for another one.
+
+### On another machine
+
+Needs RMA 0.6.29 or later on both machines.
+
+A worker can also run on another of your [machines](/learn/machines-apps-chats#machine), for example to test on Linux while you work on a Mac. Tell the lead which machine to use.
+
+The first time agents want to use a machine, RMA asks you. Your answer holds for every agent on this computer, until you change it under [**Settings > Worker chats**](/reference/settings#worker-chats).
+
+- The worker always gets its own worktree there. It starts from your last commit, so changes you haven't committed don't go along.
+- Its work comes back as a branch in your repository, together with its report.
+- The App must be installed and signed in on that machine.
+- If the machine goes offline, the worker's report arrives when it is back.
 
 ## Permission
 
-A worker asks you, and not the lead. Its requests appear in the worker's own chat. It works with the lead's [permission](/learn/approvals#permission-modes). If its App doesn't have that mode, it gets the closest one that allows less.
+A worker asks you, and not the lead. Its requests appear in the worker's own chat. It works with the lead's [permission](/learn/approvals#permission-modes), on another machine too. If its App doesn't have that mode, it gets the closest one that allows less.
 
 ## Limits
 

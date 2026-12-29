@@ -5,7 +5,7 @@ description: Open the chats on your computer from an Android phone, an iPhone or
 
 # Use RMA from your phone or browser
 
-Your chats keep running on your computer, and you open them on a second device. The computer has to be on and awake, with RMA open.
+Your chats keep running on your computer, and you open them on a second device. The computer has to be on and awake, with RMA running.
 
 There are two ways:
 
@@ -24,7 +24,7 @@ Use the account if you want to approve work while you are away.
 On the computer:
 
 1. Select **Cloud** at the top of the sidebar, then **Sign in**. Finish in the browser page that opens. The account is free.
-2. Open **Machines**. Under **This computer**, select **Start hosting**. Your other devices can then run chats here.
+2. Open **Machines** and select **This computer**. Beside **Use it from your other devices**, select **Keep it available**. Your other devices can then run chats here, and RMA stays on when you close its window. In RMA 0.6.28, select **Start hosting** instead, and leave RMA open.
 3. Open a chat that you want on the phone. Type `/sync` in the message box and press Enter. Chats that you don't sync stay on this computer.
 
 On the other device:
@@ -49,4 +49,4 @@ See [A machine shows as offline](/guides/machine-offline).
 
 - [What your devices share, and what stays private](/learn/local-and-cloud)
 - [Who can read your chats](/learn/what-others-can-see)
-- [Add a Linux server](/start/linux-server)
+- [Add a server or another computer](/start/add-machine)

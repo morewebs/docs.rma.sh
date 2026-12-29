@@ -17,7 +17,7 @@ An automation is a rule: when something happens, start a chat with this App, in 
 
 See [Run a prompt on a schedule](/guides/schedule) and [Start a chat from a webhook](/guides/webhook). A webhook's address works only on the computer that holds the rule.
 
-The computer has to be on, with RMA open. If it is off or asleep at the scheduled time, that day's run is skipped. A [Linux server](/start/linux-server) suits rules that have to run every time.
+The computer has to be on, with RMA open. If it is off or asleep at the scheduled time, that day's run is skipped. A [server](/start/add-machine) suits rules that have to run every time.
 
 ## Permission without you
 

@@ -23,7 +23,7 @@ Despite its name, your chats don't run in a cloud. Each one runs on one of your 
 
 A chat you start in Local is private to that computer. To see it on your other devices, sync it: type [`/sync`](/reference/slash-commands) in the chat, or choose it from the chat's menu. RMA then copies the chat, including what its tools printed, to your devices.
 
-A synced chat still runs on the computer where you started it. When that computer is off, you can read the chat on your other devices, and you can't send to it.
+A synced chat still runs on the computer where you started it. When that computer is off, you can read the chat on your other devices. From RMA 0.6.29, what you send waits until it is back. In RMA 0.6.28 you can't send to it.
 
 A chat you start in Cloud is synced from the beginning.
 
@@ -44,4 +44,4 @@ See [Pair a phone without an account](/guides/pair-phone).
 ## Next
 
 - [What others can see and do](/learn/what-others-can-see)
-- [Add a Linux server](/start/linux-server)
+- [Add a server or another computer](/start/add-machine)

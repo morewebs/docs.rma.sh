@@ -12,7 +12,7 @@ RMA lets a phone steer programs that can change files on your computer. Before y
 | Who | Can see | Can't see |
 | --- | --- | --- |
 | The company behind an App | the prompts and code that App sends, as without RMA | your other chats and devices |
-| Your signed-in devices | the chats you sync | chats you haven't synced |
+| Your signed-in devices | the chats you sync, and from RMA 0.6.29 the files of your machines | chats you haven't synced |
 | A phone paired by QR code | every chat on that one computer | your files and other devices |
 | Your team | the messages of chats you [share with it](/learn/teams#share-a-chat), the pictures in them and the names of the steps | files, what a step read or changed, and your other chats |
 | moreweb's relay | which devices are connected, when, and how much they send | what they send |
@@ -26,7 +26,13 @@ Any device signed in to your account can use a computer that hosts chats. It can
 - send messages, and stop or steer chats
 - answer requests
 
-So a request that looks like your decision can be answered by any device on your account. Sign in only on devices that nobody else uses, and turn off hosting on a computer that you don't need from elsewhere: **Machines > Stop hosting**.
+If that computer has RMA 0.6.29 or later, it can also:
+
+- open, change and delete files, and use a terminal there
+- open sites that run on that computer
+- update and restart RMA there
+
+So a request that looks like your decision can be answered by any device on your account. Sign in only on devices that nobody else uses, and turn off hosting on a computer that you don't need from elsewhere: under **Machines > This computer**, select **Stop letting them** (in RMA 0.6.28, **Stop hosting**).
 
 To limit which devices may use a computer, see [`rma-cli cloud`](/reference/rma-cli#rma-cli-cloud).
 

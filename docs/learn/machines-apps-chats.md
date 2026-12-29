@@ -35,9 +35,9 @@ A project is a starting point and not a fence: an agent can open files outside i
 
 ## Machine
 
-A machine is a computer that runs chats for your other devices. Your own computer becomes one when you select **Start hosting** under **Machines**. A Linux server becomes one when you [add it](/start/linux-server).
+A machine is a computer that runs chats for your other devices. Your own computer becomes one when you [let your other devices use it](/start/phone-or-browser#with-an-account). A Linux server, a Mac or a Windows computer becomes one when you [add it](/start/add-machine).
 
-A chat runs on the machine where it was created, with the Apps and files of that machine. It can't move to another machine.
+A chat runs on one machine, with the Apps and files of that machine. From RMA 0.6.29, its [files](/guides/machine-files), [terminal and site](/guides/machine-terminal) open beside it, wherever that machine is, and you can [move the chat](/guides/move-chat) to another one.
 
 You don't need machines to use RMA on one computer.
 

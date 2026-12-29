@@ -7,7 +7,7 @@ description: Let RMA start a chat every day, every week or every few minutes wit
 
 RMA can start a chat by itself at the times you choose, for example a summary of the day's work every weekday at 18:00.
 
-The computer has to be on and awake, with RMA open. If it isn't, that day's run is skipped. For runs that must not be missed, use a [Linux server](/start/linux-server).
+The computer has to be on and awake, with RMA open. If it isn't, that day's run is skipped. For runs that must not be missed, use a [server](/start/add-machine).
 
 ## Make the rule
 

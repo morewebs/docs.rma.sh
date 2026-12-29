@@ -25,7 +25,7 @@ Select it under **Machines**, then **Remove this computer**. RMA says how many s
 
 ## Keep it, but stop others from using it
 
-Select the device and choose **Stop running chats for other devices**. It stays signed in. **Make it a machine** turns this back on.
+Select the device, open its menu and choose **Stop running chats** (in RMA 0.6.28, **Stop running chats for other devices**). It stays signed in. **Make it a machine** turns this back on.
 
 ## A phone paired by QR code
 
@@ -38,4 +38,4 @@ RMA tells you when a device joins your account. If you don't know it, remove it 
 ## Next
 
 - [What a signed-in device can do](/learn/what-others-can-see#what-a-signed-in-device-can-do)
-- [Add a Linux server](/start/linux-server)
+- [Add a server or another computer](/start/add-machine)

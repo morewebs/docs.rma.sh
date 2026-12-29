@@ -80,7 +80,8 @@
   "limits",
   "stop-and-clean-up",
   "race-one-prompt-several-apps",
-  "next"
+  "next",
+  "on-another-machine"
  ],
  "/learn/local-and-cloud": [
   "local",
@@ -125,7 +126,8 @@
   "a-desktop-or-laptop",
   "a-linux-server",
   "a-phone-paired-by-qr-code",
-  "your-chats-in-the-meantime"
+  "your-chats-in-the-meantime",
+  "a-mac-or-windows-computer-without-a-screen"
  ],
  "/guides/chat-stopped": [
   "it-waits-for-you",
@@ -556,6 +558,42 @@
   "publish-it",
   "release-an-update",
   "if-it-doesn-t-work",
+  "next"
+ ],
+ "/start/add-machine": [
+  "over-ssh",
+  "with-a-command",
+  "sign-in-to-its-apps",
+  "what-takes-it-offline",
+  "remove-rma-from-it",
+  "if-it-doesn-t-work",
+  "next"
+ ],
+ "/guides/machine-files": [
+  "find-and-open-a-file",
+  "edit-a-file",
+  "move-files-between-machines",
+  "bring-back-what-you-deleted",
+  "what-you-can-t-open",
+  "next"
+ ],
+ "/guides/machine-terminal": [
+  "open-a-terminal",
+  "what-happens-when-you-leave",
+  "open-a-site-that-runs-on-a-machine",
+  "if-it-doesn-t-open",
+  "next"
+ ],
+ "/guides/move-chat": [
+  "what-goes-along",
+  "what-stays",
+  "afterwards",
+  "if-it-doesn-t-move"
+ ],
+ "/guides/update-machines": [
+  "if-an-update-fails",
+  "a-machine-that-says-needs-one-update-by-hand",
+  "restart-rma-on-a-machine",
   "next"
  ]
 }
