@@ -33,13 +33,13 @@ Syncing shows a chat to you alone, on your own devices. To show it to other peop
 
 Your devices don't need to be on the same network, and you open no ports. Each one connects out to a **relay**, a server that passes messages along. The messages are encrypted on one device and decrypted on the other, so the relay can't read them, and it keeps no chats.
 
-moreweb runs a relay for everyone. You can also [run your own with Docker](https://github.com/morewebs/RMA/blob/main/docs/self-hosting-relay.md). Accounts still go through moreweb.
+moreweb runs the relay. RMA can't be set to use another one.
 
 ## Paired phone
 
 A phone can also open one computer's chats without an account, through a QR code. It sees every chat on that computer, private ones included, and can send text. It can't answer requests, open files or reach your other machines.
 
-[Use RMA from your phone or browser](/start/phone-or-browser) has the steps for both ways.
+See [Pair a phone without an account](/guides/pair-phone).
 
 ## Next
 

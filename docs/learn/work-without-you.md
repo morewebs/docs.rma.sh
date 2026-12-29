@@ -15,7 +15,7 @@ An automation is a rule: when something happens, start a chat with this App, in 
 - **from a webhook:** when another program calls the rule's address
 - **when an App hits a limit:** so that a chat goes on afterwards
 
-A webhook's address works only on the computer that holds the rule, and it changes when RMA restarts. Copy it from the rule's details.
+See [Run a prompt on a schedule](/guides/schedule) and [Start a chat from a webhook](/guides/webhook). A webhook's address works only on the computer that holds the rule.
 
 The computer has to be on, with RMA open. If it is off or asleep at the scheduled time, that day's run is skipped. A [Linux server](/start/linux-server) suits rules that have to run every time.
 
@@ -27,7 +27,7 @@ Nobody answers a request at three in the morning. A rule that asks waits, and RM
 
 A bot is an agent with a name, instructions it always follows, and a memory you can read and edit. You talk to it under **Bots** in the sidebar, and it stays in one conversation.
 
-A chat forgets when it ends. Use a bot when the next conversation should build on the last one, for example a reviewer that knows your team's rules. A bot can have routines of its own, which are automations that belong to it.
+A chat forgets when it ends. Use a bot when the next conversation should build on the last one, for example a reviewer that knows your team's rules. A bot can have routines of its own, which are automations that belong to it. [Set up a bot](/guides/set-up-a-bot) has the steps.
 
 ## The Board
 

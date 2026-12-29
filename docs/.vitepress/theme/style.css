@@ -164,3 +164,6 @@ body { font-synthesis:none; }
 @media (prefers-reduced-motion:reduce) {
   *, ::before, ::after { transition-duration:0s !important; animation-duration:0s !important; scroll-behavior:auto !important; }
 }
+
+/* Prompts and addresses wrap: they are read, not aligned. Commands still scroll. */
+.vp-doc .language-text code { white-space:pre-wrap; overflow-wrap:anywhere; width:auto; }

@@ -20,6 +20,27 @@ export const sections = [
     { text: 'Work that runs without you', link: '/learn/work-without-you' },
     { text: 'Plugins', link: '/learn/plugins' },
   ] },
+  { text: 'Guides', items: [
+    { text: 'Switch to another App in a chat', link: '/guides/switch-app', group: 'Chats' },
+    { text: 'Send one prompt to several Apps', link: '/guides/compare-apps', group: 'Chats' },
+    { text: 'Undo what an agent changed', link: '/guides/undo-changes', group: 'Chats' },
+    { text: 'Turn a chat into a pull request', link: '/guides/pull-request', group: 'Chats' },
+    { text: 'Start a Codex worker from Claude Code', link: '/guides/codex-worker', group: 'Teams of agents' },
+    { text: 'Stop or clean up a worker', link: '/guides/stop-workers', group: 'Teams of agents' },
+    { text: 'Use a work and a personal account', link: '/guides/two-accounts', group: 'Accounts and models' },
+    { text: 'Use a local model or your own server', link: '/guides/own-models', group: 'Accounts and models' },
+    { text: 'Add an agent that isn\'t built in', link: '/guides/add-acp-agent', group: 'Accounts and models' },
+    { text: 'Pair a phone without an account', link: '/guides/pair-phone', group: 'Devices' },
+    { text: 'Remove a lost or old device', link: '/guides/remove-device', group: 'Devices' },
+    { text: 'Let Claude or ChatGPT use your computer', link: '/guides/assistant-on-your-computer', group: 'Assistants' },
+    { text: 'Connect an assistant to your RMA chats', link: '/guides/assistant-for-your-chats', group: 'Assistants' },
+    { text: 'Run a prompt on a schedule', link: '/guides/schedule', group: 'Automation' },
+    { text: 'Start a chat from a webhook', link: '/guides/webhook', group: 'Automation' },
+    { text: 'Set up a bot', link: '/guides/set-up-a-bot', group: 'Automation' },
+    { text: 'Install a plugin', link: '/guides/install-plugin', group: 'Plugins' },
+    { text: 'Test a plugin before you release it', link: '/guides/test-a-plugin', group: 'Plugins' },
+    { text: 'Publish a plugin marketplace', link: '/guides/publish-marketplace', group: 'Plugins' },
+  ] },
   { text: 'Fix a problem', items: [
     { text: 'Windows or macOS blocks RMA', link: '/guides/first-open-blocked' },
     { text: 'An App is missing or signed out', link: '/guides/app-missing-or-signed-out' },
@@ -42,6 +63,13 @@ export const sections = [
     { text: 'App plugins', link: '/reference/app-plugins' },
   ] },
 ]
+
+// The sidebar folds pages that name a group. The group of the open page is unfolded.
+export const sidebar = sections.map(({ text, items }) => {
+  const groups = [...new Set(items.map((i) => i.group).filter(Boolean))]
+  if (!groups.length) return { text, items }
+  return { text, items: groups.map((group) => ({ text: group, collapsed: true, items: items.filter((i) => i.group === group) })) }
+})
 
 export const site = 'https://docs.rma.sh'
 

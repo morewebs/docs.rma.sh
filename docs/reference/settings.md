@@ -149,7 +149,7 @@ Select an App to install or update it, sign in, add an account and see your limi
 | --- | --- |
 | Use Apps without RMA's tools | Runs each App as it comes. Turns off worker chats, plugins, MCP servers, browser tools and changing the App in a chat, and hides Board, Bots, Automations and Skills. Nothing you set up is lost. Default: off |
 | Open sign-in pages automatically | Opens your default browser when you add an account. When it is off, you can open the page or copy its link. Default: off |
-| Add another App | [Adds an agent that isn't built in](/reference/apps#add-another-agent) |
+| Add another App | [Adds an agent that isn't built in](/guides/add-acp-agent) |
 | Suggest your next message | On the page of Claude Code: [offers a next message](/reference/apps#suggested-messages) after each reply. Starts the way you have it in Claude Code |
 
 ### Options of OpenCode, Pi Agent and Freehand

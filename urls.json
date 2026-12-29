@@ -3,7 +3,15 @@
   "start",
   "learn",
   "fix-a-problem",
-  "reference"
+  "reference",
+  "guides",
+  "chats",
+  "teams-of-agents",
+  "accounts-and-models",
+  "devices",
+  "assistants",
+  "automation",
+  "plugins"
  ],
  "/start/first-chat": [
   "install-rma",
@@ -421,6 +429,132 @@
   "continue-a-teammate-s-chat",
   "tell-the-team-how-to-sign-in-to-apps",
   "leave-or-delete-a-team",
+  "if-it-doesn-t-work",
+  "next"
+ ],
+ "/guides/switch-app": [
+  "what-changes",
+  "if-you-can-t-switch",
+  "next"
+ ],
+ "/guides/compare-apps": [
+  "compare-changes-to-files",
+  "if-a-chat-doesn-t-start",
+  "next"
+ ],
+ "/guides/undo-changes": [
+  "what-an-undo-doesn-t-cover",
+  "if-you-can-t-undo",
+  "next"
+ ],
+ "/guides/pull-request": [
+  "do-the-work-on-its-own-branch",
+  "read-the-changes",
+  "open-the-pull-request",
+  "when-checks-fail-or-reviewers-comment",
+  "if-the-button-isn-t-there",
+  "next"
+ ],
+ "/guides/codex-worker": [
+  "if-no-worker-starts",
+  "next"
+ ],
+ "/guides/stop-workers": [
+  "stop-one-worker",
+  "stop-them-all",
+  "clean-up",
+  "delete-or-archive-the-lead",
+  "next"
+ ],
+ "/guides/two-accounts": [
+  "add-the-second-account",
+  "choose-an-account-for-a-chat",
+  "what-the-accounts-share",
+  "rename-sign-out-or-remove",
+  "next"
+ ],
+ "/guides/own-models": [
+  "add-the-server",
+  "use-it",
+  "if-rma-can-t-add-it",
+  "next"
+ ],
+ "/guides/add-acp-agent": [
+  "choose-one-from-the-list",
+  "add-any-other-agent",
+  "what-is-different",
+  "if-a-chat-doesn-t-start",
+  "next"
+ ],
+ "/guides/pair-phone": [
+  "disconnect-the-phone",
+  "if-it-doesn-t-connect",
+  "next"
+ ],
+ "/guides/remove-device": [
+  "what-happens-to-its-chats",
+  "remove-the-computer-you-are-using",
+  "keep-it-but-stop-others-from-using-it",
+  "a-phone-paired-by-qr-code",
+  "a-device-you-don-t-know",
+  "next"
+ ],
+ "/guides/assistant-on-your-computer": [
+  "get-the-link",
+  "add-it-to-your-assistant",
+  "see-what-it-did-and-stop-it",
+  "if-it-doesn-t-work",
+  "next"
+ ],
+ "/guides/assistant-for-your-chats": [
+  "on-the-same-computer",
+  "from-the-web",
+  "stop-it",
+  "if-something-is-missing",
+  "next"
+ ],
+ "/guides/schedule": [
+  "make-the-rule",
+  "try-it",
+  "see-what-ran",
+  "pause-or-delete-it",
+  "if-it-doesn-t-run",
+  "next"
+ ],
+ "/guides/webhook": [
+  "make-the-rule",
+  "call-it",
+  "read-the-answer",
+  "next"
+ ],
+ "/guides/set-up-a-bot": [
+  "make-it",
+  "tell-it-what-to-do-every-time",
+  "give-it-routines",
+  "decide-what-it-may-do",
+  "reset-copy-or-delete-it",
+  "next"
+ ],
+ "/guides/install-plugin": [
+  "from-the-list",
+  "from-somebody-else-s-catalog",
+  "from-a-folder-repository-or-file",
+  "update-turn-off-or-remove-it",
+  "if-you-can-t-install-it",
+  "next"
+ ],
+ "/guides/test-a-plugin": [
+  "check-the-files",
+  "run-the-program",
+  "use-it-in-rma",
+  "before-you-publish",
+  "if-it-works-here-and-not-for-others",
+  "next"
+ ],
+ "/guides/publish-marketplace": [
+  "make-the-catalog",
+  "publish-it",
+  "release-an-update",
   "if-it-doesn-t-work",
   "next"
  ]

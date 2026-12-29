@@ -251,7 +251,7 @@ An automation that runs every weekday at 9:00:
 
 `trigger` is `{"kind": "webhook"}`, or `{"kind": "schedule"}` with exactly one of `time`, `cron`, `every_minutes` and `once_at`. Times are on the clock of the machine it runs on. You can add `model`, `effort`, `permission_mode`, `app_account_id`, `enabled`, `priority` and `quiet_minutes`.
 
-Send a webhook's key in the `X-OpenRemote-Webhook-Key` header, or as `?key=`.
+Send a webhook's key as `?key=` in the address. The answer has `fired`, and `chat` or `reason`. See [Start a chat from a webhook](/guides/webhook#read-the-answer).
 
 ### Plugins
 

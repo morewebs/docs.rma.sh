@@ -11,11 +11,7 @@ The chat that hands out work is the **lead**. The chats it starts are **workers*
 
 ## Start a worker
 
-Ask the lead in plain words. This wording is tested:
-
-```text
-Start one RMA team worker on the Codex app, in its own git worktree, with this independent task: <your task>. Wait for its report, then review its diff.
-```
+Ask the lead in plain words. [Start a Codex worker from Claude Code](/guides/codex-worker) has a tested prompt.
 
 A **Workers** bar appears on the lead's chat, with every worker and its status. Select a worker to watch its chat beside the lead's.
 
@@ -49,11 +45,13 @@ On the Workers bar:
 
 - **Interrupt** ends the worker's turn and keeps the worker.
 - **Stop** ends the worker. You can resume it.
-- **Clean** stops the worker and removes its worktree folder. The branch stays. RMA refuses while the worktree has uncommitted work.
+- **Clean** stops the worker and removes its worktree folder. The branch stays.
+
+[Stop or clean up a worker](/guides/stop-workers) says what happens to uncommitted work.
 
 ## Race: one prompt, several Apps
 
-A race isn't a team. It sends the same prompt to two, three or four Apps, side by side, so that you can compare the answers. The chats don't know about each other.
+A race isn't a team. It sends the same prompt to two, three or four Apps, side by side, so that you can [compare the answers](/guides/compare-apps). The chats don't know about each other.
 
 ## Next
 

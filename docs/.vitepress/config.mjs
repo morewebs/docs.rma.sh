@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vitepress'
-import { sections, sectionOf, site } from './pages.mjs'
+import { sectionOf, sidebar, site } from './pages.mjs'
 
 const release = JSON.parse(readFileSync(new URL('../../release.json', import.meta.url), 'utf8'))
 
@@ -57,7 +57,7 @@ export default defineConfig({
       { text: 'Download', link: 'https://rma.sh/#download', target: '_self', noIcon: true },
       { text: 'GitHub', link: 'https://github.com/morewebs/RMA', target: '_self', noIcon: true },
     ],
-    sidebar: sections,
+    sidebar,
     outline: { level: [2, 3], label: 'On this page' },
     docFooter: { prev: 'Previous', next: 'Next' },
     editLink: { pattern: 'https://github.com/morewebs/docs.rma.sh/edit/main/docs/:path', text: 'Edit this page' },

@@ -31,16 +31,13 @@ On the Git side you can also:
 - push the branch
 - open a pull request on GitHub. This uses the `gh` command's sign-in on the computer that runs the chat
 
-RMA opens pull requests on GitHub only.
+RMA opens pull requests on GitHub only. [Turn a chat into a pull request](/guides/pull-request) has the steps.
 
 ## Undo a turn
 
-In a git repository, RMA records your files before each turn. To go back, type `/` and choose **Revert turn**. Pick the turn, then one of:
+In a git repository, RMA records your files before each turn. You can put the files back to before a turn, and rewind the conversation with them if you like. If the files changed since, RMA asks before it overwrites them.
 
-- **Revert files only:** the files go back, and the chat keeps its messages
-- **Revert files and rewind chat:** the files and the conversation go back together
-
-**Warning:** reverting overwrites the files. If they changed after that turn, RMA lists them and asks before it overwrites them. An undo covers files only. A sent email, a pushed commit or a changed database stays as it is.
+An undo covers files only. A sent email, a pushed commit or a changed database stays as it is. [Undo what an agent changed](/guides/undo-changes) has the steps.
 
 ## Fork
 

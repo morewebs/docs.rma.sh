@@ -39,13 +39,7 @@ Send a message from the phone. The answer appears on both devices.
 
 ## With a QR code
 
-**Warning:** only pair a phone you trust. It can read every chat on this computer, and send messages with the permissions those chats already have.
-
-1. On the computer, select **Mobile** at the bottom of the sidebar.
-2. Under **Pair a phone**, select the QR code to show it. It works once, for five minutes.
-3. Scan it with the phone's camera, open the link and select **Connect phone**.
-
-The phone shows the computer's chats. To disconnect it later, open **Mobile** again, find it under **Paired phones**, select **Remove**, then **Remove access**.
+Follow [Pair a phone without an account](/guides/pair-phone). You scan a code on the computer with the phone's camera, and the chats open in its browser.
 
 ## If the phone can't reach the computer
 

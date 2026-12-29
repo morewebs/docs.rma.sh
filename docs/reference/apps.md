@@ -46,14 +46,16 @@ What each App does in each [permission mode](/learn/approvals#permission-modes):
 | App | Leads agent teams | Shows your limits | Fast mode | Own model server |
 | --- | --- | --- | --- | --- |
 | Claude Code | yes | yes | yes | yes |
-| Codex | yes | yes | yes | no |
-| OpenCode | yes | no | no | no |
+| Codex | yes | yes | yes | yes |
+| OpenCode | yes | no | no | yes |
 | Grok Build | no | yes | no | no |
-| Pi Agent | no | no | no | no |
+| Pi Agent | no | no | no | yes |
 | Antigravity | no | yes | no | no |
-| Kilo Code | no | no | no | no |
+| Kilo Code | no | no | no | yes |
 | Muse Code | no | yes | no | no |
-| Freehand | no | no | no | no |
+| Freehand | no | no | no | yes |
+
+**Own model server** means that the App can run on [a local model or a server of yours](/guides/own-models), if the server speaks a format the App can use.
 
 Every App can be a worker in a team. Every App takes files and pictures. You can set how hard the model thinks in all of them except Antigravity.
 
@@ -113,11 +115,12 @@ Sign in with ChatGPT. On Windows, RMA runs Freehand through WSL, the Windows Sub
 
 ## Add another agent
 
-Open **Settings > Apps** and select **Add another App**. Cursor Agent, GitHub Copilot and Hermes are ready to choose. For any other ACP agent, enter the command that starts it.
+Cursor Agent, GitHub Copilot and Hermes are ready to choose, and any other ACP agent works with the command that starts it. See [Add an agent that isn't built in](/guides/add-acp-agent).
 
 A plugin can add an App too. See [App plugins](/reference/app-plugins).
 
 ## Next
 
+- [Use a work and a personal account](/guides/two-accounts)
 - [An App is missing or signed out](/guides/app-missing-or-signed-out)
 - [Machines, Apps and chats](/learn/machines-apps-chats)

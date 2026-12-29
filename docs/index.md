@@ -41,6 +41,62 @@ RMA runs coding agents such as Claude Code and Codex on your own computers, and 
   <li><a href="/learn/plugins"><b>Plugins</b><span>What they add, and how much you have to trust them.</span></a></li>
 </ul>
 
+## Guides
+
+### Chats
+
+<ul class="go">
+  <li><a href="/guides/switch-app"><b>Switch to another App in a chat</b><span>Go on in Codex when Claude Code reaches its limit.</span></a></li>
+  <li><a href="/guides/compare-apps"><b>Send one prompt to several Apps</b><span>Read the answers side by side.</span></a></li>
+  <li><a href="/guides/undo-changes"><b>Undo what an agent changed</b><span>Put your files back to before a turn.</span></a></li>
+  <li><a href="/guides/pull-request"><b>Turn a chat into a pull request</b><span>From a prompt to GitHub, on a branch of its own.</span></a></li>
+</ul>
+
+### Teams of agents
+
+<ul class="go">
+  <li><a href="/guides/codex-worker"><b>Start a Codex worker from Claude Code</b><span>Hand over a task and review the result.</span></a></li>
+  <li><a href="/guides/stop-workers"><b>Stop or clean up a worker</b><span>End one or all, and keep their work.</span></a></li>
+</ul>
+
+### Accounts and models
+
+<ul class="go">
+  <li><a href="/guides/two-accounts"><b>Use a work and a personal account</b><span>Choose the account for each chat.</span></a></li>
+  <li><a href="/guides/own-models"><b>Use a local model or your own server</b><span>Run an App on Ollama or LM Studio.</span></a></li>
+  <li><a href="/guides/add-acp-agent"><b>Add an agent that isn't built in</b><span>Cursor Agent, GitHub Copilot and others.</span></a></li>
+</ul>
+
+### Devices
+
+<ul class="go">
+  <li><a href="/guides/pair-phone"><b>Pair a phone without an account</b><span>Scan a code and see your chats.</span></a></li>
+  <li><a href="/guides/remove-device"><b>Remove a lost or old device</b><span>Shut it out of your account.</span></a></li>
+</ul>
+
+### Assistants
+
+<ul class="go">
+  <li><a href="/guides/assistant-on-your-computer"><b>Let Claude or ChatGPT use your computer</b><span>Give it a link, and choose what it may do.</span></a></li>
+  <li><a href="/guides/assistant-for-your-chats"><b>Connect an assistant to your RMA chats</b><span>Let it read, start and steer them.</span></a></li>
+</ul>
+
+### Automation
+
+<ul class="go">
+  <li><a href="/guides/schedule"><b>Run a prompt on a schedule</b><span>Every day, every week or every few minutes.</span></a></li>
+  <li><a href="/guides/webhook"><b>Start a chat from a webhook</b><span>For example when your tests fail.</span></a></li>
+  <li><a href="/guides/set-up-a-bot"><b>Set up a bot</b><span>An agent with instructions and a memory.</span></a></li>
+</ul>
+
+### Plugins
+
+<ul class="go">
+  <li><a href="/guides/install-plugin"><b>Install a plugin</b><span>Check what it asks for first.</span></a></li>
+  <li><a href="/guides/test-a-plugin"><b>Test a plugin before you release it</b><span>Find mistakes before your users do.</span></a></li>
+  <li><a href="/guides/publish-marketplace"><b>Publish a plugin marketplace</b><span>Share your plugins from a Git repository.</span></a></li>
+</ul>
+
 ## Fix a problem
 
 <ul class="go">

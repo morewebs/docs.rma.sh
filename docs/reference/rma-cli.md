@@ -279,7 +279,7 @@ rma-cli cloud trust-set --file trust.json
 | --- | --- |
 | `rma-cli device list` | Lists the devices of your account, and which are online |
 | `rma-cli device set-kind <device> <kind>` | Makes a device a `machine`, which runs chats for the others, or a `desktop`, which doesn't |
-| `rma-cli device remove <device>` | [Removes a device](/learn/what-others-can-see#remove-a-device) from your account |
+| `rma-cli device remove <device>` | [Removes a device](/guides/remove-device) from your account |
 
 ## rma-cli machine
 
@@ -295,7 +295,7 @@ These are computers that this RMA reaches over SSH. The machines of your account
 
 ## rma-cli pair
 
-`rma-cli pair` makes an invitation for [a phone without an account](/start/phone-or-browser#with-a-qr-code).
+`rma-cli pair` makes an invitation for [a phone without an account](/guides/pair-phone).
 
 | Option | What it does |
 | --- | --- |

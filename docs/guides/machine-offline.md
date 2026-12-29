@@ -45,7 +45,7 @@ RMA only connects out, over HTTPS. If the server's firewall blocks outgoing conn
 
 ## A phone paired by QR code
 
-It reaches one computer, and only while RMA is open there. If the computer is on and the phone still can't connect, the pairing may have been removed. [Pair it again](/start/phone-or-browser#with-a-qr-code).
+It reaches one computer, and only while RMA is open there. If the computer is on and the phone still can't connect, the pairing may have been removed. [Pair it again](/guides/pair-phone).
 
 ## Your chats in the meantime
 

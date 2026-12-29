@@ -32,12 +32,7 @@ To limit which devices may use a computer, see [`rma-cli cloud`](/reference/rma-
 
 ## Remove a device
 
-If you lose a phone or give a computer away, remove it at once:
-
-1. Open **Cloud**, then **Machines**, and select the device.
-2. Select **Remove**.
-
-You can also do this in a browser, on your [dashboard](https://rma.sh/dashboard/).
+If you lose a phone or give a computer away, [remove it](/guides/remove-device) at once, in RMA or in a browser.
 
 A removed device can't reach your machines any more. RMA deletes the synced chats on it the next time RMA there goes online. A device that stays offline keeps its copies. RMA tells you when a device joins your account. If you don't know the device, remove it.
 
@@ -59,6 +54,8 @@ An assistant such as Claude can use RMA from outside. There are two ways, and bo
 
 - **Cloud MCP** lets it work with your synced chats and machines.
 - **Machine MCP** lets it read files, edit them and run commands on one computer. You turn it on at that computer, under [**Settings > Other assistants**](/reference/settings#other-assistants), and choose how much it may do.
+
+[Connect an assistant to your chats](/guides/assistant-for-your-chats) and [Let Claude or ChatGPT use your computer](/guides/assistant-on-your-computer) have the steps.
 
 **Warning:** both use Cloud features, a setting for your whole account. While it is on, moreweb's server is one of your devices. It can read and act on your synced chats and machines, so this part isn't end-to-end encrypted.
 

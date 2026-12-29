@@ -62,9 +62,9 @@ A plugin that adds an App can't be for one project.
 
 ## Find a plugin
 
-**Skills & Plugins > Plugins > Discover** lists plugins from RMA's own **marketplaces** and any you add. A marketplace is a catalog of plugins in a Git repository. Anyone can publish one. To add one, open **Marketplaces**, select **Add marketplace** and enter its `owner/repo` on GitHub.
+**Skills & Plugins > Plugins > Discover** lists plugins from RMA's own **marketplaces** and any you add. A marketplace is a catalog of plugins in a Git repository. Anyone can [publish one](/guides/publish-marketplace).
 
-A plugin that isn't in a catalog installs from a folder, a Git repository or an archive.
+A plugin that isn't in a catalog installs from a folder, a Git repository or an archive. [Install a plugin](/guides/install-plugin) has the steps for each.
 
 ## Updates
 

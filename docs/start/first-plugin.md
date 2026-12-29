@@ -81,6 +81,7 @@ Under **Plugins > Installed**, open the plugin's row and select **Remove**. Your
 
 ## Next
 
+- [Test a plugin before you release it](/guides/test-a-plugin)
 - [What else a plugin can do](/learn/plugins)
 - [Everything a JavaScript plugin can call](/reference/javascript-plugins)
 - [Every field of `openremote.json`](/reference/plugin-manifest)
